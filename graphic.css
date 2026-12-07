@@ -1,0 +1,104 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0c0c0c; color:#ccc; font-family:D2Coding, monospace; cursor:url('cursor.png') 0 0,auto; }
+a { color:inherit; text-decoration:none; }
+li { list-style:none; }
+button { color:inherit; font:inherit; border:0; background:none; cursor:pointer; }
+button:focus-visible,a:focus-visible,.graphic-gallery:focus-visible { outline:2px solid #16c60c; outline-offset:4px; }
+header { position:sticky; top:0; z-index:100; background:#0c0c0c; }
+.titlebar { height:40px; background:#262626; display:flex; align-items:center; justify-content:space-between; }
+.window-title { padding-left:15px; display:flex; align-items:center; gap:10px; font-size:14px; }
+.cmd-icon { border:1px solid #888; padding:2px 4px; background:#0c0c0c; }
+.window-controls { display:flex; align-items:center; height:100%; }
+.window-controls span { width:46px; text-align:center; }
+header nav { width:87.5%; height:80px; margin:auto; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #444; font-size:20px; }
+header nav ul { display:flex; gap:50px; }
+header nav a:hover,header nav a[aria-current] { color:#16c60c; }
+.inner { width:87.5%; max-width:1680px; margin:auto; padding:45px 0 30px; }
+.section-title h1 { font-size:clamp(34px,5vw,80px); font-weight:400; color:white; overflow-wrap:anywhere; }
+.section-title p { margin-top:14px; color:#888; }
+.cursor { animation:blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity:0; } }
+.success { color:#16c60c; }
+.gallery-toolbar { margin:45px 0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.controls { display:flex; gap:8px; }
+.arrow { border:1px solid #555; width:44px; height:38px; font-size:22px; }
+.arrow:disabled { opacity:.35; cursor:default; }
+.arrow:not(:disabled):hover { border-color:#16c60c; color:#16c60c; }
+.graphic-gallery { display:flex; gap:24px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; cursor:grab; touch-action:pan-x pan-y; padding:4px 0 12px; }
+.graphic-gallery::-webkit-scrollbar { display:none; }
+.graphic-gallery.dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }
+.graphic-gallery.dragging * { cursor:grabbing; }
+.graphic-card { flex:0 0 calc((100% - 72px)/4); min-width:0; scroll-snap-align:start; }
+.project-thumbnail { width:100%; display:flex; align-items:center; justify-content:center; background:#181818; border:1px solid #333; aspect-ratio:3/4; padding:9%; cursor:grab; }
+.feed { width:100%; max-width:230px; background:#fafafa; color:#171717; border-radius:6px; overflow:hidden; box-shadow:0 5px 15px #0005; font-family:Arial,sans-serif; text-align:left; }
+.feed-top { padding:9px 10px; font-size:15px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ddd; }
+.feed-brand { font-family:Georgia,serif; font-weight:bold; }
+.feed-user { display:flex; align-items:center; gap:7px; padding:7px 10px; font-size:11px; font-weight:bold; }
+.avatar { width:23px; height:23px; border-radius:50%; background:#e6e0d5; display:grid; place-items:center; font-family:Georgia,serif; font-size:10px; }
+.feed-more { margin-left:auto; }
+.feed-art { width:100%; aspect-ratio:456/532; overflow:hidden; background:#f7f5f0; }
+.feed-art img { display:block; width:100%; height:auto; user-select:none; pointer-events:none; }
+.feed-actions { display:flex; align-items:center; gap:12px; padding:10px; }
+.feed-actions svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.feed-actions .bookmark { margin-left:auto; }
+.project-info { padding:15px 0 10px; }
+.project-info p { font-size:12px; color:#888; }
+.project-info h2 { font-size:clamp(17px,1.35vw,24px); color:#eee; margin:10px 0; font-weight:500; overflow-wrap:anywhere; }
+.project-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between; font-size:12px; color:#aaa; }
+.view-project { color:#16c60c; }
+footer { display:flex; justify-content:space-between; gap:10px; border-top:1px solid #444; margin-top:30px; padding-top:18px; color:#888; font-size:13px; }
+.project-viewer { position:fixed; inset:0; margin:auto; width:min(500px,calc(100% - 40px)); height:min(740px,82vh); max-width:none; max-height:none; background:#181818; color:#ddd; border:1px solid #555; padding:0; overflow:hidden; box-shadow:0 18px 70px #0009; }
+.project-viewer[open] { display:flex; flex-direction:column; }
+.project-viewer::backdrop { background:rgba(0,0,0,.56); }
+.viewer-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 14px; background:#262626; flex:none; font-size:14px; }
+#viewer-title { min-width:0; overflow-wrap:anywhere; }
+.viewer-close { font-size:26px; padding:0 8px; flex:none; }
+.viewer-scroll { flex:1; min-height:0; overflow-y:auto; cursor:zoom-out; padding:14px 20px; }
+.viewer-scroll img { display:block; width:100%; max-width:400px; height:auto; margin:0 auto; user-select:none; }
+@media(max-width:1200px) { .graphic-card { flex-basis:calc((100% - 48px)/3); } header nav ul { gap:24px; } }
+@media(max-width:768px) { header .titlebar { height:32px; } .window-title { font-size:12px; } .window-controls span { width:26px; } header nav { width:90%; height:72px; flex-direction:column; align-items:flex-start; justify-content:center; gap:9px; font-size:14px; } header nav ul { gap:25px; } .inner { width:90%; padding-top:30px; } .gallery-toolbar { margin-top:30px; } .graphic-gallery { gap:16px; } .graphic-card { flex-basis:calc((100% - 16px)/2); } .project-thumbnail { padding:8%; } .feed-top { font-size:12px; } .feed-actions { gap:8px; } }
+@media(max-width:480px) { .graphic-card { flex-basis:84%; } .project-thumbnail { padding:12%; } .viewer-bar { padding:8px 10px; } footer { flex-wrap:wrap; } }
+@media(prefers-reduced-motion:reduce) { .cursor { animation:none; } }
+
+.jewelry-art { background:#fff; display:flex; align-items:center; }
+.jewelry-art img { display:block; width:100%; height:auto; }
+
+.poster-card .feed-art { aspect-ratio:auto; background:none; }
+.poster-card .feed-art img { width:100%; height:auto; }
+.poster-card .project-thumbnail { min-height:fit-content; }
+
+.chlorella-art { aspect-ratio:auto; }
+.chlorella-art img { display:block; width:100%; height:auto; }
+
+.demar-art { aspect-ratio:auto; }
+.figma-link { display:inline-flex; align-items:center; gap:4px; color:#16c60c; }
+.figma-link svg { flex:none; }
+
+/* Center short artwork; long artwork starts at the top and scrolls naturally. */
+.viewer-scroll { display:flex; flex-direction:column; align-items:center; }
+.viewer-scroll img { flex:none; margin:auto; }
+.project-viewer.plan-viewer { width:min(1040px,calc(100% - 32px)); height:min(960px,90vh); }
+.plan-viewer .viewer-scroll img { max-width:900px; }
+.figma-link,.plan-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:9px 13px; font-size:15px; border:1px solid #555; border-radius:4px; }
+.figma-link svg { width:24px; height:24px; }
+.plan-button { color:#ddd; }
+.figma-link:hover,.plan-button:hover { border-color:#16c60c; }
+
+/* All gallery cards share the same responsive frame and feed dimensions. */
+.graphic-gallery { align-items:stretch; }
+.graphic-card { display:flex; flex-direction:column; }
+.graphic-card .project-thumbnail { aspect-ratio:3/4; min-height:0; padding:9%; flex:none; overflow:hidden; }
+.graphic-card .feed { width:min(100%,230px); flex:none; }
+.graphic-card .feed-art { width:100%; aspect-ratio:456/532; display:block; overflow:hidden; }
+.graphic-card .feed-art img { display:block; width:100%; height:auto; }
+.poster-card .feed-art img { height:100%; object-fit:cover; object-position:center; }
+.graphic-card .jewelry-art,.graphic-card .demar-art { display:flex; align-items:center; background:#fff; }
+.graphic-card .chlorella-art img { height:100%; object-fit:cover; object-position:center top; }
+.project-info .ai-credit { color:#aaa; font-size:12px; line-height:1.5; margin:0 0 10px; }
+@media(max-width:768px) {
+ .graphic-card .project-thumbnail { padding:8%; }
+ .graphic-card .feed { width:min(100%,230px); }
+}
+@media(max-width:480px) {
+ .graphic-card .project-thumbnail { padding:9%; }
+}
