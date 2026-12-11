@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTIST | FNC ENTERTAINMENT</title>
+    <link rel="stylesheet" href="artist.css">
+    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    <script src="artist.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="home.html"><img src="img/logo.png" alt="FNC ENTERTAINMENT"></a>
+        </div>
+
+        <nav class="navigation">
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="artist.html" aria-current="page">ARTIST</a></li>
+                <li><a href="home.html#explore">AUDITION</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="artist-frame">
+        <section class="video-placeholder" aria-label="공연 영상 영역">
+            <video class="artist-video" src="edit1.mp4" autoplay muted loop playsinline></video>
+        </section>
+        <section class="artist-detail">
+            <div class="categories" aria-label="아티스트 분류"><button type="button" data-category="actors">ACTORS</button> /
+                <button type="button" data-category="singers">SINGERS</button> / <button type="button"
+                    data-category="others">OTHERS</button></div>
+            <div class="artist-list" aria-label="아티스트 선택"></div>
+            <div class="profile" aria-live="polite">
+                <div class="photo-placeholder"><img alt="" hidden><span>ARTIST IMAGE</span></div>
+                <article class="description">
+                    <h1>FT 아일랜드</h1>
+                    <p class="debut">데뷔 날짜</p>
+                    <p class="bio"></p>
+                    <p class="songs">대표곡 : 곡명, 곡명, 곡명</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
