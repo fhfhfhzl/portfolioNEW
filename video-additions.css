@@ -1,0 +1,99 @@
+.video-collection[hidden],
+.video-project[hidden] {
+    display: none !important;
+}
+
+.episode-selector {
+    margin-bottom: 20px;
+}
+
+.episode-selector-label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    opacity: 0.65;
+}
+
+.episode-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.episode-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.episode-indicator {
+    visibility: hidden;
+    font-weight: 700;
+}
+
+.episode-button[aria-pressed="true"] {
+    opacity: 1;
+    font-weight: 700;
+}
+
+.episode-button[aria-pressed="true"] .episode-indicator {
+    visibility: visible;
+}
+
+.episode-button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: currentColor;
+}
+
+.episode-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.episode-thumbnail,
+.episode-thumbnail img {
+    display: block;
+    width: 100%;
+}
+
+.episode-thumbnail img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.other-preview[data-aspect="16:9"] .video-placeholder,
+.other-preview[data-aspect="16:9"] video {
+    aspect-ratio: 16 / 9;
+}
+
+.other-preview[data-aspect="9:16"] .video-placeholder,
+.other-preview[data-aspect="9:16"] video {
+    aspect-ratio: 9 / 16;
+}
+
+.other-preview video {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+}

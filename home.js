@@ -1,78 +1,63 @@
 'use strict';
-
-const fullpageRoot = document.querySelector('#fullpage');
-let api = null;
-
-if (fullpageRoot && typeof fullpage === 'function') {
-    new fullpage('#fullpage', {
-        scrollOverflow: false,
-        navigation: true,
-        navigationPosition: 'left',
-        scrollingSpeed: 1000,
-        responsiveWidth: 1001,
-        responsiveHeight: 801,
-        normalScrollElements: '.popup-content',
-        anchors: ['s1', 's2', 's3', 's4', 's5', 's6', 's7']
-    });
-    api = window.fullpage_api;
-} else {
-    document.querySelectorAll('[data-anchor]').forEach(section => {
-        section.id = section.dataset.anchor;
-    });
-}
-
-let activePopup = null;
-let opener = null;
-let previousOverflow = '';
-
-function closePopup() {
-    if (!activePopup) return;
-    activePopup.hidden = true;
-    activePopup = null;
-    document.body.classList.remove('popup-active');
-    document.body.style.overflow = previousOverflow;
-    api?.setAllowScrolling(true);
-    api?.setKeyboardScrolling(true);
-    opener?.focus();
-    opener = null;
-}
-
-document.querySelectorAll('.proposal-open').forEach(button => {
-    button.addEventListener('click', () => {
-        const popup = document.getElementById(button.dataset.popup);
-        if (!popup) return;
-        opener = button;
-        activePopup = popup;
-        previousOverflow = document.body.style.overflow;
-        popup.hidden = false;
-        document.body.classList.add('popup-active');
-        document.body.style.overflow = 'hidden';
-        api?.setAllowScrolling(false);
-        api?.setKeyboardScrolling(false);
-        popup.querySelector('.popup-content').scrollTop = 0;
-        popup.querySelector('.popup-close').focus();
-    });
-});
-
-document.querySelectorAll('.popup-bg, .popup-close').forEach(element => {
-    element.addEventListener('click', closePopup);
-});
-
-document.addEventListener('keydown', event => {
-    if (!activePopup) return;
-    if (event.key === 'Escape') {
-        event.preventDefault();
-        closePopup();
-    } else if (event.key === 'Tab') {
-        const elements = Array.from(activePopup.querySelectorAll('button, [tabindex="0"]'));
-        const first = elements[0];
-        const last = elements[elements.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
+(() => {
+    const root = document.querySelector('#fullpage');
+    const sections = root ? Array.from(root.children).filter(el => el.classList.contains('section')) : [];
+    const nav = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+    function mark(anchor) {
+        const web = ['s3', 's4', 's5', 's6'].includes(anchor);
+        const current = web ? 's3' : anchor;
+        nav.forEach(a => {
+            if (a.hash === '#' + current) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+        });
+        document.querySelectorAll('.project-jump').forEach(a => {
+            if (a.hash === '#' + anchor) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+        });
+    }
+    if (!root) { mark('s7'); return; }
+    if (typeof fullpage === 'function') {
+        try {
+            // Avoid duplicate HTML IDs and fullPage anchor names.
+            sections.forEach((section, index) => {
+                section.removeAttribute('id');
+                if (index > 0) section.classList.add('fp-auto-height-responsive');
+            });
+            new fullpage('#fullpage', {
+                scrollOverflow: true,
+                css3: false,
+                navigation: true,
+                navigationPosition: 'left',
+                scrollingSpeed: 1000,
+                responsiveWidth: 1001,
+                responsiveHeight: 801,
+                normalScrollElements: '.viewer-scroll, .project-viewer',
+                anchors: ['s1', 's2', 's3', 's4', 's5', 's6', 's7'],
+                afterLoad: (origin, destination) => mark(destination.anchor),
+                afterRender: () => mark(location.hash.slice(1) || 's1')
+            });
+            return;
+        } catch (error) {
+            console.warn('fullPage 초기화 실패:', error);
+            window.fullpage_api?.destroy?.('all');
         }
     }
-});
+    // If CDN is unavailable, regular anchor navigation still works.
+    sections.forEach(section => { section.id = section.dataset.anchor; });
+    document.documentElement.classList.add('fullpage-fallback');
+    let pending = false;
+    function onScroll() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            let current = sections[0];
+            const edge = (document.querySelector('header')?.offsetHeight || 0) + 40;
+            for (const section of sections) if (section.getBoundingClientRect().top <= edge) current = section;
+            mark(current.dataset.anchor);
+            pending = false;
+        });
+    }
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('resize', onScroll);
+    onScroll();
+})();
