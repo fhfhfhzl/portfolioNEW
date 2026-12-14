@@ -1,109 +1,80 @@
 'use strict';
-
-const gallery = document.querySelector('.graphic-gallery');
-const prev = document.querySelector('.prev');
-const next = document.querySelector('.next');
-const viewer = document.querySelector('.project-viewer');
-const viewerScroll = document.querySelector('.viewer-scroll');
-const viewerImage = document.querySelector('#viewer-image');
-const title = document.querySelector('#viewer-title');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let drag = null;
-let suppressClick = false;
-let opener = null;
-let oldOverflow = '';
-let viewStart = null;
-let lastViewScroll = -Infinity;
-
-document.querySelector('#count').textContent = '(' + gallery.children.length + ')';
-
-function updateArrows() {
-    prev.disabled = gallery.scrollLeft <= 2;
-    next.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2;
-}
-function slide(direction) {
-    const card = gallery.querySelector('.graphic-card');
-    if (!card) return;
-    const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
-    gallery.scrollBy({left: direction * (card.offsetWidth + gap), behavior: reduced.matches ? 'instant' : 'smooth'});
-}
-function snap() {
-    const cards = Array.from(gallery.children);
-    if (!cards.length) return;
-    const first = cards[0].offsetLeft;
-    const positions = cards.map(card => Math.min(gallery.scrollWidth-gallery.clientWidth, card.offsetLeft-first));
-    const target = positions.reduce((best, p) => Math.abs(p-gallery.scrollLeft)<Math.abs(best-gallery.scrollLeft)?p:best, 0);
-    gallery.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});
-}
-prev.addEventListener('click',()=>slide(-1));
-next.addEventListener('click',()=>slide(1));
-gallery.addEventListener('scroll',updateArrows,{passive:true});
-window.addEventListener('resize',updateArrows);
-gallery.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1);}
-});
-gallery.addEventListener('pointerdown',e=>{
-    if(e.pointerType!=='mouse'||e.button!==0)return;
-    suppressClick=false;
-    drag={id:e.pointerId,x:e.clientX,left:gallery.scrollLeft,moved:false};
-});
-window.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const delta=e.clientX-drag.x;
-    if(!drag.moved&&Math.abs(delta)>6){
-        drag.moved=true;
-        suppressClick=true;
-        gallery.classList.add('dragging');
-        gallery.setPointerCapture(e.pointerId);
+(() => {
+    const groups = [...document.querySelectorAll('.gallery-group[data-group]')];
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const count = document.querySelector('.gallery-count');
+    let activeFilter = 'all';
+    function filter(category) {
+        activeFilter = category;
+        filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
+        groups.forEach(g => { g.hidden = category !== 'all' && g.dataset.group !== category; });
+        if (count) count.textContent = '총 ' + groups.filter(g => !g.hidden).reduce((n,g) => n + g.querySelectorAll('.graphic-card').length, 0) + '개 작업물';
     }
-    if(drag.moved){e.preventDefault();gallery.scrollLeft=drag.left-delta;}
-});
-function endDrag(e){
-    if(!drag||e.pointerId!==drag.id)return;
-    const moved=drag.moved;
-    drag=null;
-    gallery.classList.remove('dragging');
-    if(gallery.hasPointerCapture(e.pointerId))gallery.releasePointerCapture(e.pointerId);
-    if(moved){snap();setTimeout(()=>{suppressClick=false;},0);}
-}
-window.addEventListener('pointerup',endDrag);
-window.addEventListener('pointercancel',endDrag);
-gallery.addEventListener('dragstart',e=>e.preventDefault());
+    filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
+    filter('all');
 
-function openProject(button){
-    opener=button;
-    viewer.classList.toggle("plan-viewer",button.classList.contains("plan-button"));
-    title.textContent=button.dataset.title;
-    viewerImage.src=button.dataset.full;
-    viewerImage.alt=button.dataset.title+' 전체 작업물';
-    oldOverflow=document.body.style.overflow;
-    document.body.style.overflow='hidden';
-    viewer.showModal();
-    viewerScroll.scrollTop=0;
-    viewer.querySelector('.viewer-close').focus();
-}
-gallery.addEventListener('click',e=>{
-    if(suppressClick){e.preventDefault();e.stopPropagation();return;}
-    const button=e.target.closest('[data-full]');
-    if(button)openProject(button);
-});
-viewer.addEventListener('pointerdown',e=>{
-    viewStart={x:e.clientX,y:e.clientY,top:viewerScroll.scrollTop,scrollbar:e.target===viewerScroll && e.clientX>=viewerScroll.getBoundingClientRect().left+viewerScroll.clientWidth};
-});
-viewerScroll.addEventListener('scroll',()=>{lastViewScroll=performance.now();},{passive:true});
-viewer.addEventListener('click',e=>{
-    if(e.target===viewer || e.target.closest('.viewer-close')){viewer.close();return;}
-    if(!viewStart){viewer.close();return;}
-    const moved=Math.hypot(e.clientX-viewStart.x,e.clientY-viewStart.y)>8;
-    const scrolled=Math.abs(viewerScroll.scrollTop-viewStart.top)>3||performance.now()-lastViewScroll<160;
-    if(!moved&&!scrolled&&!viewStart.scrollbar)viewer.close();
-    viewStart=null;
-});
-viewer.addEventListener('close',()=>{
-    document.body.style.overflow=oldOverflow;
-    viewerImage.removeAttribute('src');
-    viewer.classList.remove('plan-viewer');
-    opener?.focus();
-    opener=null;
-});
-updateArrows();
+    const viewer = document.querySelector('.project-viewer');
+    if (!viewer) return;
+    const image = viewer.querySelector('#viewer-image');
+    const title = viewer.querySelector('#viewer-title');
+    const scroll = viewer.querySelector('.viewer-scroll');
+    const prev = viewer.querySelector('.viewer-prev');
+    const next = viewer.querySelector('.viewer-next');
+    const close = viewer.querySelector('.viewer-close');
+    const error = document.createElement('p');
+    error.className = 'viewer-error'; error.hidden = true;
+    error.textContent = '이미지를 불러올 수 없습니다.';
+    scroll.append(error);
+    let items = [], index = 0, opener = null, oldOverflow = '';
+    function show(i) {
+        index = i;
+        const button = items[index];
+        if (!button) return;
+        const long = button.closest('[data-group="detail"]') && !button.classList.contains('plan-button');
+        image.classList.toggle('viewer-long', Boolean(long));
+        image.classList.toggle('viewer-fit', !long);
+        title.textContent = button.dataset.title || '작업물';
+        image.alt = title.textContent + ' 원본';
+        image.hidden = false; error.hidden = true;
+        image.src = button.dataset.full;
+        scroll.scrollTop = 0;
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index === items.length - 1;
+    }
+    image.addEventListener('error', () => { image.hidden = true; error.hidden = false; });
+    image.addEventListener('load', () => { image.hidden = false; error.hidden = true; });
+    document.addEventListener('click', e => {
+        const button = e.target.closest('button[data-full]');
+        if (!button) return;
+        opener = button;
+        items = button.closest('.gallery-group') && !button.classList.contains('plan-button')
+            ? groups.filter(g => !g.hidden).flatMap(g => [...g.querySelectorAll('.project-thumbnail[data-full]')])
+            : [button];
+        if (!items.includes(button)) items = [button];
+        oldOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        if (typeof viewer.showModal === 'function') viewer.showModal();
+        else viewer.setAttribute('open','');
+        show(items.indexOf(button));
+        close?.focus();
+    });
+    function dismiss() {
+        if (typeof viewer.close === 'function') viewer.close();
+        else { viewer.removeAttribute('open'); restore(); }
+    }
+    function restore() {
+        document.body.style.overflow = oldOverflow;
+        image.removeAttribute('src');
+        opener?.focus({preventScroll:true});
+        opener = null;
+    }
+    close?.addEventListener('click', dismiss);
+    prev?.addEventListener('click', () => { if(index > 0) show(index-1); });
+    next?.addEventListener('click', () => { if(index < items.length-1) show(index+1); });
+    viewer.addEventListener('click', e => { if (e.target === viewer) dismiss(); });
+    viewer.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' && index > 0) { e.preventDefault(); show(index-1); }
+        if (e.key === 'ArrowRight' && index < items.length-1) { e.preventDefault(); show(index+1); }
+    });
+    viewer.addEventListener('close', restore);
+})();

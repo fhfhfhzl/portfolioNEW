@@ -34,3 +34,10 @@ episodeButtons.forEach(button => {
         });
     });
 });
+
+// Missing external thumbnails must never hide the video link.
+document.querySelectorAll('.episode-thumbnail img').forEach(img => {
+    const fallback = () => { img.hidden = true; img.nextElementSibling.hidden = false; };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+});

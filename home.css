@@ -24,7 +24,7 @@ body {
     font-family: D2Coding, monospace;
     background: #0c0c0c;
     color: #ccc;
-    cursor: url('cursor.png') 0 0, auto;
+    cursor: auto;
 }
 
 button {
@@ -853,3 +853,11 @@ body.fp-responsive .section3 .web-preview img,
 html.fullpage-fallback .section3 .web-preview img {
     max-height: none;
 }
+
+/* Native page scrolling: keep anchors and prevent clipped tall project sections. */
+html { scroll-padding-top: calc(var(--header-height) + 16px); }
+#fullpage > .section { height: auto; min-height: 0; padding: 32px 0 48px; }
+#fullpage > .section1 { min-height: 100svh; padding: calc(var(--header-height) + 32px) 0 48px; }
+#fullpage > .section:not(.section1) { border-top: 1px solid var(--line); }
+#fullpage .web-preview img { max-height: none; }
+@media(max-width:480px) { header nav ul { gap: 5px; } header nav ul li a { font-size: 12px; } header .window-controls span { width: 30px; } .section1 h1 { letter-spacing: -1px; } }

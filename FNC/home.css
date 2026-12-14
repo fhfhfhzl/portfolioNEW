@@ -1049,3 +1049,5 @@ body.past-hero > .navigation, body.past-hero .hero-header { opacity: 0; visibili
 .section2 h1 { margin-bottom: clamp(12px, 2vh, 24px); }
 .section2 .artist-categories { width: min(100%, calc((100svh - 205px) * 1.8 + 48px)); gap: clamp(8px, 1.5vw, 24px); }
 @media (max-width: 700px) { .section2 .artist-categories { width: 100%; } }
+
+.section3 .release-media > img { display:block; width:100%; max-height:68vh; object-fit:contain; }

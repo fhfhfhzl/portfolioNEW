@@ -53,8 +53,8 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
     .viewer-scroll { padding: 8px; }
 }
 
-#fullpage > .graphic-section { padding-top: calc(var(--header-height) + 30px); }
-.fp-enabled:not(.fp-responsive) .graphic-section .gallery-toolbar { top: 0; }
+#fullpage > .graphic-section { padding-top: 32px; }
+
 
 /* Only the web-visual category uses wide thumbnails. */
 .gallery-group[data-group="web"] .gallery-grid {
@@ -72,3 +72,7 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.project-viewer:not([open]) { display: none; }
+.gallery-group[hidden], .viewer-error[hidden], #viewer-image[hidden] { display: none !important; }
+@media(max-width:480px) { .viewer-bar { flex-wrap: wrap; } .filter-buttons { gap: 4px; } }
