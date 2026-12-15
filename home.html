@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>관리자: DESIGN PORTFOLIO</title>
     <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="graphic.css">
-    <script src="graphic.js" defer></script>
+    <link rel="stylesheet" href="graphic.css?v=gallery-pages-1">
+    <script src="graphic.js?v=gallery-pages-1" defer></script>
 </head>
 
 <body>
@@ -490,7 +490,7 @@
                 </div>
             </div>
         </section>
-        <section id="s7" class="section graphic-section" aria-label="그래픽 작업물" data-anchor="s7">
+        <section id="s7" class="section graphic-section fp-noscroll" aria-label="그래픽 작업물" data-anchor="s7">
             <div class="inner graphic-inner">
                 <div class="gallery-toolbar">
                     <div class="filter-buttons" role="group" aria-label="그래픽 작업물 카테고리">
@@ -503,7 +503,14 @@
                             type="button" data-filter="illustration"
                             aria-pressed="false"><span>일러스트·픽셀아트</span></button>
                     </div>
-                    <p class="gallery-count" aria-live="polite">총 17개 작업물</p>
+                    <div class="gallery-status">
+                        <p class="gallery-count" aria-live="polite">총 17개 작업물</p>
+                        <nav class="gallery-pagination" aria-label="그래픽 작업물 페이지">
+                            <button type="button" class="gallery-prev" aria-label="이전 페이지">‹ PREV</button>
+                            <span class="gallery-page" aria-live="polite">1 / 1</span>
+                            <button type="button" class="gallery-next" aria-label="다음 페이지">NEXT ›</button>
+                        </nav>
+                    </div>
                 </div>
                 <p class="gallery-hint">카테고리를 선택하면 해당 작업물을 볼 수 있습니다. 이미지를 클릭하면 원본이 열립니다.</p>
                 <div class="graphic-gallery">
