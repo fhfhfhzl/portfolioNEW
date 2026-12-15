@@ -486,3 +486,34 @@ html.fullpage-fallback #fullpage > .graphic-section.fp-noscroll.section {
     grid-template-rows: minmax(0, 1fr) 90px;
   }
 }
+
+/* Web visuals use the original wide 16:9 previews, with room for full captions. */
+.graphic-section.fp-noscroll .graphic-gallery {
+  container-type: size;
+}
+.graphic-section.fp-noscroll .gallery-group[data-group="web"] .gallery-grid {
+  --web-preview-height: max(60px, calc(100dvh - var(--header-height) - 270px));
+  grid-template-columns: repeat(var(--page-columns, 2), minmax(0, min(720px, calc(var(--web-preview-height) * 16 / 9))));
+  grid-template-rows: auto;
+  height: auto;
+  max-height: none;
+  align-items: start;
+}
+@supports (height: 1cqh) {
+  .graphic-section.fp-noscroll .gallery-group[data-group="web"] .gallery-grid {
+    --web-preview-height: max(60px, calc(100cqh - 150px));
+  }
+}
+.graphic-section.fp-noscroll .gallery-group[data-group="web"] .graphic-card {
+  grid-template-rows: auto auto;
+}
+.graphic-section.fp-noscroll .gallery-group[data-group="web"] .artwork-frame {
+  flex: 0 0 auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.graphic-section.fp-noscroll .gallery-group[data-group="web"] .artwork-frame > img {
+  object-fit: cover;
+  object-position: center;
+}
