@@ -72,3 +72,130 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* Portfolio layout refinement — compact desktop gallery and accessible actions */
+@media (min-width: 1001px) and (min-height: 801px) {
+  #fullpage > .graphic-section {
+    padding-top: calc(var(--header-height) + 12px);
+    padding-bottom: 12px;
+  }
+  .graphic-section .graphic-inner {
+    display: flex;
+    flex-direction: column;
+    width: min(94%, 1440px);
+    max-width: 1440px;
+    height: calc(100dvh - var(--header-height) - 24px);
+    min-height: 0;
+  }
+  .graphic-section .gallery-toolbar { flex: 0 0 auto; }
+  .graphic-section .graphic-gallery {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #666 #0c0c0c;
+    padding-right: 6px;
+  }
+}
+.graphic-section .gallery-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.graphic-section .artwork-frame {
+  aspect-ratio: 4 / 3;
+}
+.graphic-section .gallery-group[data-group="web"] .gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.graphic-section .gallery-group[data-group="web"] .artwork-frame {
+  aspect-ratio: 16 / 9;
+}
+.graphic-section .graphic-card {
+  gap: 8px;
+}
+.graphic-section .project-info h2 {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.4;
+}
+.graphic-section .project-meta {
+  line-height: 1.5;
+}
+.graphic-section .gallery-group {
+  margin-bottom: 24px;
+}
+.graphic-section .gallery-toolbar {
+  padding: 12px 0;
+  margin-bottom: 14px;
+}
+.graphic-section .filter-buttons button,
+.graphic-section .figma-link,
+.graphic-section .view-project,
+.graphic-section .viewer-controls button {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.graphic-section .filter-buttons button:hover,
+.graphic-section .filter-buttons button:focus-visible,
+.graphic-section .figma-link:hover,
+.graphic-section .figma-link:focus-visible,
+.graphic-section .view-project:hover,
+.graphic-section .view-project:focus-visible,
+.project-viewer .viewer-controls button:not(:disabled):hover,
+.project-viewer .viewer-controls button:not(:disabled):focus-visible {
+  color: #0c0c0c;
+  background: var(--accent, #16c60c);
+  border-color: var(--accent, #16c60c);
+}
+.graphic-section .filter-buttons button[aria-pressed="true"] {
+  color: #0c0c0c;
+  background: var(--accent, #16c60c);
+  border-color: var(--accent, #16c60c);
+  font-weight: 700;
+}
+.graphic-section .project-thumbnail {
+  overflow: hidden;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.graphic-section .project-thumbnail:hover,
+.graphic-section .project-thumbnail:focus-visible {
+  border-color: var(--accent, #16c60c);
+}
+.graphic-section .project-thumbnail:hover .artwork-frame > img,
+.graphic-section .project-thumbnail:focus-visible .artwork-frame > img {
+  transform: scale(1.025);
+}
+.graphic-section .artwork-frame > img { transition: transform .25s ease; }
+.graphic-section .ai-process {
+  margin-top: 6px;
+  padding: 9px 11px;
+  border-left: 2px solid var(--accent, #16c60c);
+  background: #151515;
+  font: 12px/1.65 var(--sans);
+  color: #aaa;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.graphic-section .ai-process strong { color: #eee; font-weight: 600; }
+@media (max-width: 1200px) {
+  .graphic-section .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .graphic-section .gallery-grid,
+  .graphic-section .gallery-group[data-group="web"] .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .graphic-section .gallery-grid,
+  .graphic-section .gallery-group[data-group="web"] .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .graphic-section .artwork-frame { aspect-ratio: 4 / 3; }
+  .graphic-section .gallery-group[data-group="web"] .artwork-frame { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graphic-section .artwork-frame > img,
+  .graphic-section .filter-buttons button,
+  .graphic-section .project-thumbnail { transition: none; }
+}
