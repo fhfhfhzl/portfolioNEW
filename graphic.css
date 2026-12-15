@@ -331,3 +331,46 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
     height: clamp(150px, 29dvh, 240px);
   }
 }
+
+/* Detail projects: three equally wide cards and square preview frames.
+   Keep the whole caption visible by limiting the square to the viewport. */
+.graphic-section .gallery-group[data-group="detail"] {
+  --detail-card-size: clamp(160px, 28dvh, 240px);
+}
+.graphic-section .gallery-group[data-group="detail"] .gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, var(--detail-card-size)));
+  justify-content: center;
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+}
+.graphic-section .gallery-group[data-group="detail"] .graphic-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.graphic-section .gallery-group[data-group="detail"] .project-thumbnail {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.graphic-section .gallery-group[data-group="detail"] .artwork-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+}
+.graphic-section .gallery-group[data-group="detail"] .image-action {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+}
+.graphic-section .gallery-group[data-group="detail"] .project-info {
+  text-align: left;
+}
+@media (max-width: 620px) {
+  .graphic-section .gallery-group[data-group="detail"] .gallery-grid {
+    grid-template-columns: minmax(0, min(100%, 260px));
+    gap: 18px;
+  }
+}
