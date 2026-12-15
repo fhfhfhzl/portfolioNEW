@@ -335,7 +335,7 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
 /* Detail projects: three equally wide cards and square preview frames.
    Keep the whole caption visible by limiting the square to the viewport. */
 .graphic-section .gallery-group[data-group="detail"] {
-  --detail-card-size: clamp(160px, 28dvh, 240px);
+  --detail-card-size: clamp(240px, 42dvh, 410px);
 }
 .graphic-section .gallery-group[data-group="detail"] .gallery-grid {
   grid-template-columns: repeat(3, minmax(0, var(--detail-card-size)));
@@ -370,7 +370,7 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
 }
 @media (max-width: 620px) {
   .graphic-section .gallery-group[data-group="detail"] .gallery-grid {
-    grid-template-columns: minmax(0, min(100%, 260px));
+    grid-template-columns: minmax(0, min(100%, 340px));
     gap: 18px;
   }
 }
