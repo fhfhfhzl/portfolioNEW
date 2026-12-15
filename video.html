@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>관리자: VIDEO EDITING PORTFOLIO</title>
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="video.css?v=video-20261214">
 
-    <script src="video.js" defer></script>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>관리자: VIDEO EDITING PORTFOLIO</title>
+    <link href="home.css" rel="stylesheet" />
+    <link href="video.css" rel="stylesheet" />
+    <link href="video-additions.css" rel="stylesheet" />
+    <script defer="" src="video.js"></script>
 </head>
+
 <body class="video-page">
     <header>
         <div class="titlebar">
@@ -28,13 +31,13 @@
                 <li><a href="home.html#s2">ABOUT</a></li>
                 <li><a href="home.html#s3">WEB</a></li>
                 <li><a href="home.html#s7">GRAPHIC</a></li>
-                <li><a href="video.html" aria-current="page">VIDEO</a></li>
+                <li><a aria-current="page" href="video.html">VIDEO</a></li>
             </ul>
         </nav>
     </header>
     <main class="video-main">
         <div class="inner">
-            <dl class="video-capabilities" aria-label="현재 영상 편집 역량">
+            <dl aria-label="현재 영상 편집 역량" class="video-capabilities">
                 <div>
                     <dt>CURRENT TOOLS</dt>
                     <dd>Premiere Pro / CapCut</dd>
@@ -44,25 +47,41 @@
                     <dd>컷 편집 · 크로마키 합성 · CG 삽입 · 기본 영상 효과</dd>
                 </div>
             </dl>
-            <div class="video-categories" role="group" aria-label="영상 카테고리">
-                <button type="button" data-video-category="youtube" aria-pressed="true" aria-controls="youtube-collection">YOUTUBE</button>
-                <button type="button" data-video-category="other" aria-pressed="false" aria-controls="other-collection">OTHER EDITS</button>
+            <div aria-label="영상 카테고리" class="video-categories" role="group">
+                <button aria-controls="youtube-collection" aria-pressed="true" data-video-category="youtube"
+                    type="button">YOUTUBE</button>
+                <button aria-controls="ai-collection" aria-pressed="false" data-video-category="ai" type="button">AI
+                    VIDEO</button><button aria-controls="editing-collection" aria-pressed="false"
+                    data-video-category="editing" type="button">VIDEO EDITING</button><button
+                    aria-controls="green-collection" aria-pressed="false" data-video-category="green"
+                    type="button">GREEN SCREEN</button>
             </div>
-            <div id="youtube-collection" class="video-collection" data-video-panel="youtube" aria-label="유튜브 영상">
+            <div aria-label="유튜브 영상" class="video-collection" data-video-panel="youtube" id="youtube-collection">
                 <div class="episode-selector">
                     <p class="episode-selector-label">SELECT EPISODE</p>
-                    <div class="episode-buttons" role="group" aria-label="수컷파이터 회차 선택">
-                    <button type="button" class="episode-button active" data-episode-button="6" aria-controls="episode-6" aria-pressed="true"><span class="episode-indicator" aria-hidden="true">&gt;</span><span class="episode-number">EP.06</span></button>
-                    <button type="button" class="episode-button" data-episode-button="7" aria-controls="episode-7" aria-pressed="false"><span class="episode-indicator" aria-hidden="true">&gt;</span><span class="episode-number">EP.07</span></button>
-                    <button type="button" class="episode-button" data-episode-button="8" aria-controls="episode-8" aria-pressed="false"><span class="episode-indicator" aria-hidden="true">&gt;</span><span class="episode-number">EP.08</span></button>
-                    <button type="button" class="episode-button" data-episode-button="9" aria-controls="episode-9" aria-pressed="false"><span class="episode-indicator" aria-hidden="true">&gt;</span><span class="episode-number">EP.09</span></button>
-                    <button type="button" class="episode-button" data-episode-button="10" aria-controls="episode-10" aria-pressed="false"><span class="episode-indicator" aria-hidden="true">&gt;</span><span class="episode-number">EP.10</span></button>
+                    <div aria-label="수컷파이터 회차 선택" class="episode-buttons" role="group">
+                        <button aria-controls="episode-6" aria-pressed="true" class="episode-button active"
+                            data-episode-button="6" type="button"><span aria-hidden="true"
+                                class="episode-indicator">&gt;</span><span class="episode-number">EP.06</span></button>
+                        <button aria-controls="episode-7" aria-pressed="false" class="episode-button"
+                            data-episode-button="7" type="button"><span aria-hidden="true"
+                                class="episode-indicator">&gt;</span><span class="episode-number">EP.07</span></button>
+                        <button aria-controls="episode-8" aria-pressed="false" class="episode-button"
+                            data-episode-button="8" type="button"><span aria-hidden="true"
+                                class="episode-indicator">&gt;</span><span class="episode-number">EP.08</span></button>
+                        <button aria-controls="episode-9" aria-pressed="false" class="episode-button"
+                            data-episode-button="9" type="button"><span aria-hidden="true"
+                                class="episode-indicator">&gt;</span><span class="episode-number">EP.09</span></button>
+                        <button aria-controls="episode-10" aria-pressed="false" class="episode-button"
+                            data-episode-button="10" type="button"><span aria-hidden="true"
+                                class="episode-indicator">&gt;</span><span class="episode-number">EP.10</span></button>
                     </div>
                 </div>
-                <article id="episode-6" class="video-project" data-episode-panel="6">
+                <article class="video-project" data-episode-panel="6" id="episode-6">
                     <div class="video-preview">
-                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=qVTHDYusZOY" target="_blank" rel="noopener noreferrer">
-                            <img src="https://i.ytimg.com/vi/qVTHDYusZOY/hqdefault.jpg" alt="수컷파이터 6회 유튜브에서 보기" width="1280" height="720" loading="lazy" decoding="async"><span class="episode-fallback" hidden>EP.6 · YouTube에서 보기</span>
+                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=qVTHDYusZOY"
+                            rel="noopener noreferrer" target="_blank">
+                            <img alt="수컷파이터 6회 유튜브에서 보기" height="720" src="img/video/6.webp" width="1280" />
                         </a>
                         <div class="video-preview-footer">수컷파이터 / EP.06</div>
                     </div>
@@ -72,22 +91,39 @@
                             <p>YOUTUBE VIDEO EDITING</p>
                         </div>
                         <dl class="video-details">
-                            <div><dt>PERIOD</dt><dd>2020.09 – 2020.10 (약 1개월 반)</dd></div>
-                            <div><dt>DURATION</dt><dd>회차당 약 7일</dd></div>
-                            <div><dt>TYPE</dt><dd>유튜브 영상 외주</dd></div>
-                            <div><dt>EPISODE</dt><dd>6회</dd></div>
-                            <div><dt>ROLE</dt><dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd></div>
+                            <div>
+                                <dt>PERIOD</dt>
+                                <dd>2020.09 – 2020.10 (약 1개월 반)</dd>
+                            </div>
+                            <div>
+                                <dt>DURATION</dt>
+                                <dd>회차당 약 7일</dd>
+                            </div>
+                            <div>
+                                <dt>TYPE</dt>
+                                <dd>유튜브 영상 외주</dd>
+                            </div>
+                            <div>
+                                <dt>EPISODE</dt>
+                                <dd>6회</dd>
+                            </div>
+                            <div>
+                                <dt>ROLE</dt>
+                                <dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd>
+                            </div>
                         </dl>
                         <div class="video-description">
                             <h3>PROJECT DESCRIPTION</h3>
-                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.</p>
+                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.
+                            </p>
                         </div>
                     </div>
                 </article>
-                <article id="episode-7" class="video-project" data-episode-panel="7" hidden>
+                <article class="video-project" data-episode-panel="7" hidden="" id="episode-7">
                     <div class="video-preview">
-                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=PVsX9T1bv5E" target="_blank" rel="noopener noreferrer">
-                            <img src="https://i.ytimg.com/vi/PVsX9T1bv5E/hqdefault.jpg" alt="수컷파이터 7회 유튜브에서 보기" width="1280" height="720" loading="lazy" decoding="async"><span class="episode-fallback" hidden>EP.7 · YouTube에서 보기</span>
+                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=PVsX9T1bv5E"
+                            rel="noopener noreferrer" target="_blank">
+                            <img alt="수컷파이터 7회 유튜브에서 보기" height="720" src="img/video/7.webp" width="1280" />
                         </a>
                         <div class="video-preview-footer">수컷파이터 / EP.07</div>
                     </div>
@@ -97,22 +133,39 @@
                             <p>YOUTUBE VIDEO EDITING</p>
                         </div>
                         <dl class="video-details">
-                            <div><dt>PERIOD</dt><dd>2020.09 – 2020.10 (약 1개월 반)</dd></div>
-                            <div><dt>DURATION</dt><dd>회차당 약 7일</dd></div>
-                            <div><dt>TYPE</dt><dd>유튜브 영상 외주</dd></div>
-                            <div><dt>EPISODE</dt><dd>7회</dd></div>
-                            <div><dt>ROLE</dt><dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd></div>
+                            <div>
+                                <dt>PERIOD</dt>
+                                <dd>2020.09 – 2020.10 (약 1개월 반)</dd>
+                            </div>
+                            <div>
+                                <dt>DURATION</dt>
+                                <dd>회차당 약 7일</dd>
+                            </div>
+                            <div>
+                                <dt>TYPE</dt>
+                                <dd>유튜브 영상 외주</dd>
+                            </div>
+                            <div>
+                                <dt>EPISODE</dt>
+                                <dd>7회</dd>
+                            </div>
+                            <div>
+                                <dt>ROLE</dt>
+                                <dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd>
+                            </div>
                         </dl>
                         <div class="video-description">
                             <h3>PROJECT DESCRIPTION</h3>
-                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.</p>
+                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.
+                            </p>
                         </div>
                     </div>
                 </article>
-                <article id="episode-8" class="video-project" data-episode-panel="8" hidden>
+                <article class="video-project" data-episode-panel="8" hidden="" id="episode-8">
                     <div class="video-preview">
-                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=1uRq_UAxw3U" target="_blank" rel="noopener noreferrer">
-                            <img src="https://i.ytimg.com/vi/1uRq_UAxw3U/hqdefault.jpg" alt="수컷파이터 8회 유튜브에서 보기" width="1280" height="720" loading="lazy" decoding="async"><span class="episode-fallback" hidden>EP.8 · YouTube에서 보기</span>
+                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=1uRq_UAxw3U"
+                            rel="noopener noreferrer" target="_blank">
+                            <img alt="수컷파이터 8회 유튜브에서 보기" height="720" src="img/video/8.webp" width="1280" />
                         </a>
                         <div class="video-preview-footer">수컷파이터 / EP.08</div>
                     </div>
@@ -122,22 +175,39 @@
                             <p>YOUTUBE VIDEO EDITING</p>
                         </div>
                         <dl class="video-details">
-                            <div><dt>PERIOD</dt><dd>2020.09 – 2020.10 (약 1개월 반)</dd></div>
-                            <div><dt>DURATION</dt><dd>회차당 약 7일</dd></div>
-                            <div><dt>TYPE</dt><dd>유튜브 영상 외주</dd></div>
-                            <div><dt>EPISODE</dt><dd>8회</dd></div>
-                            <div><dt>ROLE</dt><dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd></div>
+                            <div>
+                                <dt>PERIOD</dt>
+                                <dd>2020.09 – 2020.10 (약 1개월 반)</dd>
+                            </div>
+                            <div>
+                                <dt>DURATION</dt>
+                                <dd>회차당 약 7일</dd>
+                            </div>
+                            <div>
+                                <dt>TYPE</dt>
+                                <dd>유튜브 영상 외주</dd>
+                            </div>
+                            <div>
+                                <dt>EPISODE</dt>
+                                <dd>8회</dd>
+                            </div>
+                            <div>
+                                <dt>ROLE</dt>
+                                <dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd>
+                            </div>
                         </dl>
                         <div class="video-description">
                             <h3>PROJECT DESCRIPTION</h3>
-                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.</p>
+                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.
+                            </p>
                         </div>
                     </div>
                 </article>
-                <article id="episode-9" class="video-project" data-episode-panel="9" hidden>
+                <article class="video-project" data-episode-panel="9" hidden="" id="episode-9">
                     <div class="video-preview">
-                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=Z7eH7Kn6FXA" target="_blank" rel="noopener noreferrer">
-                            <img src="https://i.ytimg.com/vi/Z7eH7Kn6FXA/hqdefault.jpg" alt="수컷파이터 9회 유튜브에서 보기" width="1280" height="720" loading="lazy" decoding="async"><span class="episode-fallback" hidden>EP.9 · YouTube에서 보기</span>
+                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=Z7eH7Kn6FXA"
+                            rel="noopener noreferrer" target="_blank">
+                            <img alt="수컷파이터 9회 유튜브에서 보기" height="720" src="img/video/9.webp" width="1280" />
                         </a>
                         <div class="video-preview-footer">수컷파이터 / EP.09</div>
                     </div>
@@ -147,22 +217,39 @@
                             <p>YOUTUBE VIDEO EDITING</p>
                         </div>
                         <dl class="video-details">
-                            <div><dt>PERIOD</dt><dd>2020.09 – 2020.10 (약 1개월 반)</dd></div>
-                            <div><dt>DURATION</dt><dd>회차당 약 7일</dd></div>
-                            <div><dt>TYPE</dt><dd>유튜브 영상 외주</dd></div>
-                            <div><dt>EPISODE</dt><dd>9회</dd></div>
-                            <div><dt>ROLE</dt><dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd></div>
+                            <div>
+                                <dt>PERIOD</dt>
+                                <dd>2020.09 – 2020.10 (약 1개월 반)</dd>
+                            </div>
+                            <div>
+                                <dt>DURATION</dt>
+                                <dd>회차당 약 7일</dd>
+                            </div>
+                            <div>
+                                <dt>TYPE</dt>
+                                <dd>유튜브 영상 외주</dd>
+                            </div>
+                            <div>
+                                <dt>EPISODE</dt>
+                                <dd>9회</dd>
+                            </div>
+                            <div>
+                                <dt>ROLE</dt>
+                                <dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd>
+                            </div>
                         </dl>
                         <div class="video-description">
                             <h3>PROJECT DESCRIPTION</h3>
-                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.</p>
+                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.
+                            </p>
                         </div>
                     </div>
                 </article>
-                <article id="episode-10" class="video-project" data-episode-panel="10" hidden>
+                <article class="video-project" data-episode-panel="10" hidden="" id="episode-10">
                     <div class="video-preview">
-                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=bCU8frNC10M" target="_blank" rel="noopener noreferrer">
-                            <img src="https://i.ytimg.com/vi/bCU8frNC10M/hqdefault.jpg" alt="수컷파이터 10회 유튜브에서 보기" width="1280" height="720" loading="lazy" decoding="async"><span class="episode-fallback" hidden>EP.10 · YouTube에서 보기</span>
+                        <a class="episode-thumbnail" href="https://www.youtube.com/watch?v=bCU8frNC10M"
+                            rel="noopener noreferrer" target="_blank">
+                            <img alt="수컷파이터 10회 유튜브에서 보기" height="720" src="img/video/10.webp" width="1280" />
                         </a>
                         <div class="video-preview-footer">수컷파이터 / EP.10</div>
                     </div>
@@ -172,37 +259,94 @@
                             <p>YOUTUBE VIDEO EDITING</p>
                         </div>
                         <dl class="video-details">
-                            <div><dt>PERIOD</dt><dd>2020.09 – 2020.10 (약 1개월 반)</dd></div>
-                            <div><dt>DURATION</dt><dd>회차당 약 7일</dd></div>
-                            <div><dt>TYPE</dt><dd>유튜브 영상 외주</dd></div>
-                            <div><dt>EPISODE</dt><dd>10회</dd></div>
-                            <div><dt>ROLE</dt><dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd></div>
+                            <div>
+                                <dt>PERIOD</dt>
+                                <dd>2020.09 – 2020.10 (약 1개월 반)</dd>
+                            </div>
+                            <div>
+                                <dt>DURATION</dt>
+                                <dd>회차당 약 7일</dd>
+                            </div>
+                            <div>
+                                <dt>TYPE</dt>
+                                <dd>유튜브 영상 외주</dd>
+                            </div>
+                            <div>
+                                <dt>EPISODE</dt>
+                                <dd>10회</dd>
+                            </div>
+                            <div>
+                                <dt>ROLE</dt>
+                                <dd>CG 삽입 · 화면 확대 효과 · 영상 그래픽 편집</dd>
+                            </div>
                         </dl>
                         <div class="video-description">
                             <h3>PROJECT DESCRIPTION</h3>
-                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.</p>
+                            <p>수컷파이터 6~10회 영상 외주에 참여했습니다. 유튜브 예능 콘텐츠의 전달력과 몰입도를 높이기 위해 화면 확대, CG 삽입 및 영상 그래픽 편집을 담당했습니다.
+                            </p>
                         </div>
                     </div>
                 </article>
             </div>
-            <div id="other-collection" class="video-collection" data-video-panel="other" aria-label="기타 영상 편집" hidden>
-                <div class="other-grid">
-                    <div class="video-preview other-preview" data-aspect="16:9">
-                        <div class="video-preview-title"><span>OTHER EDITS</span><span>16:9</span></div>
-                        <div class="video-placeholder">
-                            <span class="video-tape" aria-hidden="true">[ VIDEO ]</span>
-                            <p>기타 영상 편집</p>
-                            <small>영상 파일 추가 예정</small>
-                        </div>
-                    </div>
-                    <div class="video-preview other-preview" data-aspect="9:16">
-                        <div class="video-preview-title"><span>OTHER EDITS</span><span>9:16</span></div>
-                        <div class="video-placeholder">
-                            <span class="video-tape" aria-hidden="true">[ VIDEO ]</span>
-                            <p>세로형 영상 편집</p>
-                            <small>영상 파일 추가 예정</small>
-                        </div>
-                    </div>
+            <div aria-label="AI VIDEO" class="video-collection" data-video-panel="ai" hidden="" id="ai-collection">
+                <div class="clip-grid">
+                    <article class="clip-card"><button class="clip-thumb" data-src="video/com.mp4" data-title="AI 영상 제작"
+                            type="button"><video aria-hidden="true" muted="" playsinline="" preload="auto"
+                                src="video/com.mp4"></video><span aria-hidden="true" class="play-icon">▶</span><span
+                                class="sr-only">AI 영상 제작 재생</span><span class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>AI 영상 제작</h3>
+                        <p>전체 영상 AI 제작 · CapCut</p>
+                    </article>
+                </div>
+            </div>
+            <div aria-label="VIDEO EDITING" class="video-collection" data-video-panel="editing" hidden=""
+                id="editing-collection">
+                <div class="clip-grid">
+                    <article class="clip-card"><button class="clip-thumb" data-src="video/edit1.mp4"
+                            data-title="영상 편집 01" type="button"><video aria-hidden="true" muted="" playsinline=""
+                                preload="auto" src="video/edit1.mp4"></video><span aria-hidden="true"
+                                class="play-icon">▶</span><span class="sr-only">영상 편집 01 재생</span><span
+                                class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>영상 편집 01</h3>
+                        <p>CapCut · 영상 편집</p>
+                    </article>
+                    <article class="clip-card"><button class="clip-thumb" data-src="video/header_y2k_loop.mp4"
+                            data-title="영상 편집 02" type="button"><video aria-hidden="true" muted="" playsinline=""
+                                preload="auto" src="video/header_y2k_loop.mp4"></video><span aria-hidden="true"
+                                class="play-icon">▶</span><span class="sr-only">영상 편집 02 재생</span><span
+                                class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>영상 편집 02</h3>
+                        <p>CapCut · 영상 편집</p>
+                    </article>
+                    <article class="clip-card"><button class="clip-thumb" data-src="video/편집_자막.mp4"
+                            data-title="영상 편집 · 자막" type="button"><video aria-hidden="true" muted="" playsinline=""
+                                preload="auto" src="video/편집_자막.mp4"></video><span aria-hidden="true"
+                                class="play-icon">▶</span><span class="sr-only">영상 편집 · 자막 재생</span><span
+                                class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>영상 편집 · 자막</h3>
+                        <p>CapCut · 영상 편집 및 자막</p>
+                    </article>
+                </div>
+            </div>
+            <div aria-label="GREEN SCREEN" class="video-collection" data-video-panel="green" hidden=""
+                id="green-collection">
+                <div class="clip-grid">
+                    <article class="clip-card"><button class="clip-thumb" data-fallback="video/ai효과+편집 6.mp4"
+                            data-src="video/6.mp4" data-title="그린스크린 합성 06" type="button"><video aria-hidden="true"
+                                muted="" playsinline="" preload="auto" src="video/6.mp4"></video><span
+                                aria-hidden="true" class="play-icon">▶</span><span class="sr-only">그린스크린 합성 06
+                                재생</span><span class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>그린스크린 합성 06</h3>
+                        <p>CapCut · 크로마키 합성 · 영상 편집</p>
+                    </article>
+                    <article class="clip-card"><button class="clip-thumb" data-src="video/7.mp4"
+                            data-title="그린스크린 합성 07" type="button"><video aria-hidden="true" muted="" playsinline=""
+                                preload="auto" src="video/7.mp4"></video><span aria-hidden="true"
+                                class="play-icon">▶</span><span class="sr-only">그린스크린 합성 07 재생</span><span
+                                class="clip-status">미리보기 로딩 중</span></button>
+                        <h3>그린스크린 합성 07</h3>
+                        <p>CapCut · 크로마키 합성 · 영상 편집</p>
+                    </article>
                 </div>
             </div>
             <div class="section-footer">
@@ -211,5 +355,11 @@
             </div>
         </div>
     </main>
+    <dialog aria-labelledby="modal-title" id="video-modal">
+        <div class="modal-bar"><span id="modal-title"></span><button aria-label="닫기" id="modal-close"
+                type="button">×</button></div>
+        <div id="modal-player"></div>
+    </dialog>
 </body>
+
 </html>

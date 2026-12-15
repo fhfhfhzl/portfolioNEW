@@ -24,7 +24,7 @@ body {
     font-family: D2Coding, monospace;
     background: #0c0c0c;
     color: #ccc;
-    cursor: auto;
+    cursor: url('cursor.png') 0 0, auto;
 }
 
 button {
@@ -852,88 +852,4 @@ body.fp-responsive #fullpage > .section:not(.section1) .fp-overflow {
 body.fp-responsive .section3 .web-preview img,
 html.fullpage-fallback .section3 .web-preview img {
     max-height: none;
-}
-
-/* Native page scrolling: keep anchors and prevent clipped tall project sections. */
-html { scroll-padding-top: calc(var(--header-height) + 16px); }
-#fullpage > .section { height: auto; min-height: 0; padding: 32px 0 48px; }
-#fullpage > .section1 { min-height: 100svh; padding: calc(var(--header-height) + 32px) 0 48px; }
-#fullpage > .section:not(.section1) { border-top: 1px solid var(--line); }
-#fullpage .web-preview img { max-height: none; }
-@media(max-width:480px) { header nav ul { gap: 5px; } header nav ul li a { font-size: 12px; } header .window-controls span { width: 30px; } .section1 h1 { letter-spacing: -1px; } }
-
-/* Full-page navigation without a third-party runtime or license key.
-   Each desktop section fills the available screen. Long sections scroll
-   internally so artwork and text remain accessible. */
-.fullpage-dots { display:none; }
-@media (min-width:1001px) and (min-height:600px) {
-    body.fullpage-active { overflow:hidden; height:100vh; height:100dvh; }
-    html:has(body.fullpage-active) { overflow:hidden; scroll-padding-top:0; }
-    body.fullpage-active #fullpage {
-        position:relative;
-        margin-top:var(--header-height);
-        height:calc(100vh - var(--header-height));
-        height:calc(100dvh - var(--header-height));
-        overflow-y:auto;
-        overflow-x:hidden;
-        scrollbar-width:none;
-        scroll-snap-type:y mandatory;
-        scroll-behavior:auto;
-        overscroll-behavior-y:contain;
-    }
-    body.fullpage-active #fullpage::-webkit-scrollbar { display:none; }
-    body.fullpage-active #fullpage > .section {
-        height:100% !important;
-        min-height:100%;
-        max-height:100%;
-        padding:clamp(16px,3vh,35px) 0 28px;
-        overflow-y:auto;
-        overflow-x:hidden;
-        overscroll-behavior-y:contain;
-        scroll-snap-align:start;
-        scrollbar-width:thin;
-        scrollbar-color:#555 #0c0c0c;
-    }
-    body.fullpage-active #fullpage > .section1 {
-        align-items:safe center;
-        padding:24px 0 28px;
-    }
-    body.fullpage-active #fullpage .web-preview img {
-        max-height: max(180px,calc(100dvh - var(--header-height) - 120px));
-        object-fit:contain;
-    }
-    body.fullpage-active #fullpage .graphic-section .gallery-toolbar { top:0; }
-    .fullpage-active .fullpage-dots {
-        position:fixed;
-        left:12px;
-        top:calc(var(--header-height) + (100dvh - var(--header-height)) / 2);
-        transform:translateY(-50%);
-        z-index:99;
-        display:flex;
-        flex-direction:column;
-        gap:4px;
-    }
-    .fullpage-dots a {
-        width:20px;
-        height:24px;
-        display:grid;
-        place-items:center;
-    }
-    .fullpage-dots a::before {
-        content:'';
-        width:6px;
-        height:6px;
-        border:1px solid #999;
-        border-radius:50%;
-        background:#0c0c0c;
-    }
-    .fullpage-dots a[aria-current]::before {
-        width:10px;
-        height:10px;
-        background:var(--accent);
-        border-color:var(--accent);
-    }
-}
-@media (max-width:1000px), (max-height:599px) {
-    .fullpage-dots { display:none !important; }
 }
