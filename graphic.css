@@ -199,3 +199,43 @@ body > main > .graphic-section:first-child { padding-top: calc(var(--header-heig
   .graphic-section .filter-buttons button,
   .graphic-section .project-thumbnail { transition: none; }
 }
+
+
+.graphic-section .gallery-hint {
+  font: 12px/1.5 var(--sans);
+  color: #999;
+  margin: 0 0 10px;
+}
+@media (min-width: 1001px) and (min-height: 801px) {
+  .graphic-section .gallery-hint { flex: 0 0 auto; }
+}
+/* Keep web project descriptions visually centered in each full-screen slide. */
+@media (min-width: 1001px) and (min-height: 801px) {
+  #fullpage > .section3 .web-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+  }
+  #fullpage > .section3 .web-info {
+    align-self: center;
+    justify-content: center;
+    margin-top: clamp(16px, 3vh, 40px);
+    max-height: calc(100dvh - var(--header-height) - 90px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  #fullpage > .section3 .web-preview img {
+    max-height: calc(100dvh - var(--header-height) - 100px);
+  }
+}
+@media (max-height: 900px) and (min-width: 1001px) {
+  #fullpage > .section3 .project-title {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  #fullpage > .section3 .project-description {
+    padding-top: 9px;
+    margin-top: 9px;
+  }
+  #fullpage > .section3 .project-menu { margin-top: 10px; }
+}
