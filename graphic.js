@@ -14,6 +14,8 @@
     if (toolbar && gallery.getBoundingClientRect().top < (document.querySelector('header')?.offsetHeight || 0)) toolbar.scrollIntoView({block:'start'});
   }
   buttons.forEach(button => button.addEventListener('click',() => filter(button.dataset.filter)));
+  // Begin with a compact three-work gallery rather than a 17-work vertical wall.
+  filter('detail');
   const viewer = document.querySelector('.project-viewer');
   if (!viewer) return;
   const image = viewer.querySelector('#viewer-image');
