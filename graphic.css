@@ -1,64 +1,65 @@
-/* GRAPHIC SECTION: 한 화면(100dvh) 맞춤 + 카드 크기 축소 + 버튼 녹색 채움 효과 */
+/* GRAPHIC SECTION: 한 화면(100dvh) 세로 스크롤 없이 전체·카테고리별 축소 배치 */
 .graphic-section {
-    padding: calc(var(--header-height) + 12px) 0 16px;
+    padding: calc(var(--header-height) + 8px) 0 10px;
     border-top: 1px solid #444;
+    overflow: hidden;
 }
 
 #fullpage > .graphic-section {
-    padding-top: calc(var(--header-height) + 12px);
+    padding-top: calc(var(--header-height) + 8px);
 }
 
 body > main > .graphic-section:first-child {
-    padding-top: calc(var(--header-height) + 20px);
+    padding-top: calc(var(--header-height) + 12px);
 }
 
 #main > .web-section + .graphic-section {
-    padding-top: 40px;
+    padding-top: 24px;
 }
 
 .graphic-section > .inner,
 .graphic-section > .fp-overflow > .inner {
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - var(--header-height) - 28px);
+    max-height: calc(100dvh - var(--header-height) - 18px);
     min-height: 0;
+    overflow: hidden;
 }
 
 .graphic-heading {
-    margin-bottom: 14px;
+    margin-bottom: 8px;
 }
 
 .gallery-toolbar {
     flex: 0 0 auto;
-    position: sticky;
-    top: 0;
+    position: static;
     z-index: 20;
     background: #0c0c0c;
-    padding: 8px 0;
+    padding: 6px 0;
     border-block: 1px solid #444;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
 }
 
 .filter-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
 }
 
 .filter-buttons button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 14px;
-    min-height: 32px;
+    padding: 4px 11px;
+    min-height: 28px;
     border: 1px solid #666;
-    font: 13px var(--sans);
-    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    font: 12px var(--sans);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .filter-buttons button:hover,
@@ -70,70 +71,75 @@ body > main > .graphic-section:first-child {
 }
 
 .gallery-count {
-    font: 12px var(--mono);
+    font: 11px var(--mono);
     color: #888;
     margin-top: 0;
 }
 
+/* 세로 스크롤 없이 한 화면 안에 들어오도록 구성 */
 .graphic-gallery {
     flex: 1 1 auto;
     min-height: 0;
-    overflow-y: auto;
-    padding-right: 6px;
-    overscroll-behavior: contain;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
 }
 
 .gallery-group {
-    margin-bottom: 26px;
+    margin-bottom: 0;
 }
 
 .gallery-group:last-child {
     margin-bottom: 0;
 }
 
-/* 기존 3열 -> 4열로 변경하여 썸네일 크기 축소 */
+/* 전체/카테고리 기본 6열로 이미지·카드 크기 축소 */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px 14px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px 10px;
 }
 
 .graphic-card {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
 }
 
 .graphic-card .project-info > p:first-child {
-    font: 11px var(--mono);
-    color: #888;
+    display: none;
 }
 
 .graphic-card .project-info h2 {
-    font: 600 clamp(14px, 1.15vw, 18px)/1.3 var(--sans);
+    font: 600 clamp(12px, 0.95vw, 14px)/1.2 var(--sans);
     color: #fff;
-    margin: 2px 0 4px;
-    overflow-wrap: anywhere;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .graphic-card .project-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    font: 11px var(--mono);
+    gap: 4px;
+    font: 10px var(--mono);
     color: #aaa;
 }
 
 .graphic-card .project-meta > span {
     flex-basis: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ai-credit {
-    font: 11px var(--sans);
-    color: #16c60c;
-    margin-bottom: 3px;
+    display: none;
 }
 
 .project-thumbnail {
@@ -142,18 +148,20 @@ body > main > .graphic-section:first-child {
     border: 1px solid #555;
     padding: 0;
     text-align: left;
-    transition: border-color 0.22s ease;
+    transition: border-color 0.2s ease;
 }
 
 .project-thumbnail:hover {
     border-color: #16c60c;
 }
 
+/* 이미지 프레임 높이 축소 */
 .artwork-frame {
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
+    max-height: 11dvh;
     overflow: hidden;
     background: #141414;
 }
@@ -187,13 +195,31 @@ body > main > .graphic-section:first-child {
     object-position: center top;
 }
 
-.figma-link,
-.view-project {
-    padding: 4px 10px;
-    border: 1px solid #666;
+.image-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    border-top: 1px solid #555;
     font: 11px var(--sans);
     color: #ccc;
-    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-thumbnail:hover .image-action {
+    background-color: #16c60c;
+    border-color: #16c60c;
+    color: #0c0c0c;
+    font-weight: 700;
+}
+
+.figma-link,
+.view-project {
+    padding: 2px 7px;
+    border: 1px solid #666;
+    font: 10px var(--sans);
+    color: #ccc;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .figma-link:hover,
@@ -203,6 +229,21 @@ body > main > .graphic-section:first-child {
     border-color: #16c60c;
     color: #0c0c0c;
     font-weight: 700;
+}
+
+/* 웹 비주얼 카테고리도 가로 배치로 콤팩트하게 */
+.gallery-group[data-group="web"] .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery-group[data-group="web"] .artwork-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 16dvh;
+}
+
+.gallery-group[data-group="web"] .artwork-frame > img {
+    object-fit: contain;
+    object-position: center;
 }
 
 /* 원본 뷰어 모달 */
@@ -256,7 +297,7 @@ body > main > .graphic-section:first-child {
     border: 1px solid #666;
     padding: 6px 12px;
     font: 12px var(--sans);
-    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .viewer-controls button:not(:disabled):hover {
@@ -303,65 +344,49 @@ body > main > .graphic-section:first-child {
     font: 14px var(--sans);
 }
 
-/* 웹 비주얼 카테고리도 3열로 축소 */
-.gallery-group[data-group="web"] .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.gallery-group[data-group="web"] .artwork-frame {
-    aspect-ratio: 16 / 10;
-}
-
-.gallery-group[data-group="web"] .artwork-frame > img {
-    object-fit: contain;
-    object-position: center;
-}
-
 @media (max-width: 1100px) {
     .gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 1000px), (max-height: 700px) {
-    .graphic-section > .inner,
-    .graphic-section > .fp-overflow > .inner {
-        height: auto;
-    }
-
-    .graphic-gallery {
-        overflow-y: visible;
-        padding-right: 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 768px) {
+    .graphic-section {
+        overflow: visible;
+    }
+
+    .graphic-section > .inner,
+    .graphic-section > .fp-overflow > .inner {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .graphic-gallery {
+        overflow: visible;
+    }
+
     .gallery-grid,
     .gallery-group[data-group="web"] .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .artwork-frame {
+        max-height: none;
     }
 }
 
 @media (max-width: 520px) {
-    .graphic-section {
-        padding: 36px 0;
-    }
-
     .gallery-grid,
     .gallery-group[data-group="web"] .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .gallery-toolbar {
-        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .filter-buttons button {
-        font-size: 12px;
-        min-height: 32px;
-        padding: 5px 10px;
+        font-size: 11px;
+        min-height: 28px;
+        padding: 4px 8px;
     }
 
     .viewer-bar {
@@ -382,3 +407,4 @@ body > main > .graphic-section:first-child {
         padding: 8px;
     }
 }
+
