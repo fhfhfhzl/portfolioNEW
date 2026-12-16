@@ -4,7 +4,7 @@
     const sections = root ? Array.from(root.children).filter(el => el.classList.contains('section')) : [];
     const nav = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
     function mark(anchor) {
-        const web = ['s3', 's4', 's5', 's6'].includes(anchor);
+        const web = ['s3', 's4', 's5', 's6', 's7', 's8'].includes(anchor);
         const current = web ? 's3' : anchor;
         nav.forEach(a => {
             if (a.hash === '#' + current) a.setAttribute('aria-current', 'location');
@@ -15,7 +15,7 @@
             else a.removeAttribute('aria-current');
         });
     }
-    if (!root) { mark('s7'); return; }
+    if (!root) { mark('s9'); return; }
     if (typeof fullpage === 'function') {
         try {
             // Avoid duplicate HTML IDs and fullPage anchor names.
@@ -32,7 +32,7 @@
                 responsiveWidth: 1001,
                 responsiveHeight: 801,
                 normalScrollElements: '.viewer-scroll, .project-viewer',
-                anchors: ['s1', 's2', 's3', 's4', 's5', 's6', 's7'],
+                anchors: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'],
                 afterLoad: (origin, destination) => mark(destination.anchor),
                 afterRender: () => mark(location.hash.slice(1) || 's1')
             });
