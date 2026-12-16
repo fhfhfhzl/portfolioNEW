@@ -856,18 +856,18 @@ html.fullpage-fallback .section3 .web-preview img {
 }
 
 
-/* Center-align web project info & typography */
+/* Centered web info block with left-aligned text */
 .section3 .web-content {
     align-items: center;
 }
 .section3 .web-info {
-    text-align: center;
+    text-align: left;
 }
 .section3 .project-info ul {
-    align-items: center;
+    align-items: flex-start;
 }
 .section3 .project-info li {
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
 }
@@ -876,13 +876,13 @@ html.fullpage-fallback .section3 .web-preview img {
     width: auto;
 }
 .section3 .tool-icons {
-    justify-content: center;
+    justify-content: flex-start;
 }
 .section3 .project-description p {
-    text-align: center;
+    text-align: left;
 }
 .section3 .project-menu {
-    justify-content: center;
+    justify-content: flex-start;
 }
 
 /* Clickable web thumbnail link */
