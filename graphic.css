@@ -517,3 +517,58 @@ html.fullpage-fallback #fullpage > .graphic-section.fp-noscroll.section {
   object-fit: cover;
   object-position: center;
 }
+
+/* Keep the category selector visible in fullPage's responsive mode.
+   The library sets the overflow wrapper to auto height with !important;
+   restore a definite height for the gallery's flex layout. */
+@media (max-width: 1000px), (max-height: 800px) {
+  #fullpage > .graphic-section.fp-noscroll,
+  body.fp-responsive #fullpage > .graphic-section.fp-noscroll.section,
+  html.fullpage-fallback #fullpage > .graphic-section.fp-noscroll.section {
+    height: max(100dvh, 480px) !important;
+    min-height: 0 !important;
+    padding-top: calc(var(--header-height) + 12px) !important;
+    padding-bottom: 12px !important;
+    overflow: visible;
+  }
+  #fullpage > .graphic-section.fp-noscroll > .fp-overflow,
+  body.fp-responsive #fullpage > .graphic-section.fp-noscroll > .fp-overflow {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .graphic-section.fp-noscroll .graphic-inner {
+    height: 100%;
+    min-height: 0;
+  }
+  .graphic-section.fp-noscroll .gallery-toolbar {
+    display: block;
+    position: relative;
+    top: auto;
+    z-index: 21;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 0;
+    margin-bottom: 6px;
+  }
+  .graphic-section.fp-noscroll .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+  }
+  .graphic-section.fp-noscroll .filter-buttons button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .graphic-section.fp-noscroll .gallery-status {
+    flex-wrap: wrap;
+  }
+}

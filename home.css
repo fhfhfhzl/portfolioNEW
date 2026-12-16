@@ -330,11 +330,12 @@ header nav ul li a {
 
 .section2 .profile-img img {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
     max-height: min(440px, 46dvh);
-    object-fit: cover;
-    object-position: center top;
+    object-fit: contain;
+    object-position: center;
     border: 1px solid #444;
 }
 
@@ -809,7 +810,7 @@ header nav ul li a[aria-current] {
     }
 
     .section2 .profile-img img {
-        max-height: 36dvh;
+        max-height: 42dvh;
     }
 
     .section2 .career li {
@@ -869,6 +870,14 @@ header nav ul li a[aria-current] {
 
     #fp-nav {
         display: none;
+    }
+}
+
+/* Match fullPage's responsive breakpoint: preserve the original portrait ratio. */
+@media (max-width: 1000px), (max-height: 800px) {
+    .section2 .profile-img img {
+        max-width: min(100%, 354px);
+        max-height: none;
     }
 }
 
@@ -942,7 +951,7 @@ header nav ul li a[aria-current] {
     }
 
     .section2 .profile-img img {
-        max-width: 280px;
+        max-width: min(100%, 280px);
         max-height: none;
     }
 
