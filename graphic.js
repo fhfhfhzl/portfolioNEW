@@ -13,6 +13,7 @@
     sizingFrame = 0;
     if (!section || !desktop.matches) {
       section?.style.removeProperty('--graphic-preview-height');
+      section?.style.removeProperty('--graphic-row-gap');
       return;
     }
     const firstGroup = groups.find(group => !group.hidden);
@@ -40,6 +41,11 @@
     const viewportHeight = document.documentElement.clientHeight;
     const height = Math.max(100, Math.floor(viewportHeight - imageTop - chrome - 40));
     section.style.setProperty('--graphic-preview-height', height + 'px');
+    // Keep the start of the next row below the initial viewport, even when a
+    // category (like Promotion) has no extra AI-credit line in its captions.
+    const rowHeight = Math.max(...cards.map(card => card.getBoundingClientRect().height));
+    const rowGap = Math.max(64, Math.ceil(viewportHeight - imageTop - rowHeight + 48));
+    section.style.setProperty('--graphic-row-gap', rowGap + 'px');
   }
   function scheduleSizing() {
     if (!sizingFrame) sizingFrame = requestAnimationFrame(fitPreviews);
