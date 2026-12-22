@@ -247,7 +247,7 @@ body>main>.graphic-section:first-child {
 
 .viewer-scroll img.viewer-fit {
     max-height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .viewer-error {
@@ -319,7 +319,7 @@ body>main>.graphic-section:first-child {
 }
 
 .gallery-group[data-group="web"] .artwork-frame>img {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
 }
 
@@ -329,7 +329,8 @@ body>main>.graphic-section:first-child {
     }
 }
 
-/* Compact gallery previews leave room for the project title and metadata. */
+/* Keep original thumbnail proportions and cover cropping; reserve caption space through the grid. */
+.graphic-section .graphic-inner { max-width: 1080px; }
 .graphic-section .gallery-grid,
 .graphic-section .gallery-group[data-group="web"] .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -340,12 +341,8 @@ body>main>.graphic-section:first-child {
 .graphic-section .gallery-group:last-child { margin-bottom: 0; }
 .graphic-section .gallery-toolbar { margin-bottom: 18px; }
 .graphic-section .graphic-card { gap: 8px; }
-.graphic-section .artwork-frame {
-    height: clamp(140px, 26dvh, 260px);
-    aspect-ratio: auto;
-}
 .graphic-section .artwork-frame > img {
-    object-fit: contain;
+    object-fit: cover;
 }
 .graphic-section .detail-cover img {
     object-fit: cover;
@@ -361,5 +358,4 @@ body>main>.graphic-section:first-child {
 @media (max-width: 620px) {
     .graphic-section .gallery-grid,
 .graphic-section .gallery-group[data-group="web"] .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .graphic-section .artwork-frame { height: clamp(150px, 28dvh, 230px); }
 }
