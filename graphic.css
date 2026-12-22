@@ -330,7 +330,6 @@ body>main>.graphic-section:first-child {
 }
 
 /* Keep original thumbnail proportions and cover cropping; reserve caption space through the grid. */
-.graphic-section .graphic-inner { max-width: 1080px; }
 .graphic-section .gallery-grid,
 .graphic-section .gallery-group[data-group="web"] .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -358,4 +357,11 @@ body>main>.graphic-section:first-child {
 @media (max-width: 620px) {
     .graphic-section .gallery-grid,
 .graphic-section .gallery-group[data-group="web"] .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* Fit the first gallery row, including its captions, inside the desktop viewport. */
+@media (min-width: 1001px) and (min-height: 801px) {
+    .graphic-section .gallery-group:not([data-group="web"]) .artwork-frame {
+        height: max(220px, calc(100dvh - var(--header-height) - 270px));
+    }
 }
