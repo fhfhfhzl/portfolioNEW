@@ -1,6 +1,6 @@
 .graphic-section {
     padding: 65px 0;
-    border-top: 1px solid #444;
+    border-top: 0;
 }
 
 body>main>.graphic-section:first-child {
@@ -302,7 +302,7 @@ body>main>.graphic-section:first-child {
 }
 
 #fullpage>.graphic-section {
-    padding-top: calc(var(--header-height) + 30px);
+    padding-top: calc(var(--header-height) + 4px);
 }
 
 .fp-enabled:not(.fp-responsive) .graphic-section .gallery-toolbar {
@@ -365,4 +365,25 @@ body>main>.graphic-section:first-child {
         height: var(--graphic-preview-height, max(120px, calc(100dvh - var(--header-height) - 340px)));
         object-fit: cover;
     }
+}
+
+/* Remove the extra line above Graphic and pull the category toolbar upward. */
+body:has(header nav a[href="#s9"][aria-current="location"]) header nav {
+    border-bottom-color: transparent;
+}
+.graphic-section .gallery-toolbar {
+    border-top: 0;
+    border-bottom: 1px solid #444;
+    padding: 4px 0 8px;
+    margin-bottom: 12px;
+}
+body.fp-responsive #fullpage > .section.graphic-section:not(.section1) {
+    padding-top: calc(var(--header-height) + 4px);
+}
+html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
+    padding-top: 4px;
+}
+@media (min-width: 1001px) {
+    .graphic-section .gallery-group { margin-bottom: 52px; }
+    .graphic-section .gallery-group:last-child { margin-bottom: 0; }
 }
