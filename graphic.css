@@ -360,9 +360,9 @@ body>main>.graphic-section:first-child {
 }
 
 /* Reserve caption height before sizing the cover thumbnails. */
-@media (min-width: 1001px) {
+@media (min-width: 621px) {
     .graphic-section .gallery-group:not([data-group="web"]) .artwork-frame {
-        height: var(--graphic-preview-height, max(120px, calc(100dvh - var(--header-height) - 340px)));
+        height: min(var(--graphic-preview-height, 100dvh), max(100px, calc(100dvh - var(--header-height) - 365px)));
         object-fit: cover;
     }
 }
@@ -386,4 +386,22 @@ html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
 @media (min-width: 1001px) {
     .graphic-section .gallery-group { margin-bottom: 52px; }
     .graphic-section .gallery-group:last-child { margin-bottom: 0; }
+}
+
+/* Keep the full caption and the next category outside the first screen in All. */
+.graphic-section .graphic-card .project-info {
+    min-height: 84px;
+    overflow: visible;
+}
+.graphic-section .graphic-card .ai-credit {
+    line-height: 1.5;
+    margin: 4px 0;
+}
+.graphic-section .graphic-card .project-meta {
+    line-height: 1.5;
+}
+@media (min-width: 1001px) {
+    .graphic-section:has([data-filter="all"][aria-pressed="true"]) .gallery-group:first-child {
+        min-height: max(0px, calc(100dvh - var(--header-height) - 108px));
+    }
 }
