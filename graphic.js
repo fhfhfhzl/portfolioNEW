@@ -4,11 +4,64 @@
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const count = document.querySelector('.gallery-count');
   const groups = [...document.querySelectorAll('.gallery-group')];
+  // Measure the actual toolbar, action strip and longest caption, not a fixed
+  // guessed height. The next row begins below the viewport while scrolling stays unchanged.
+  const section = gallery?.closest('.graphic-section');
+  const desktop = matchMedia('(min-width: 1001px)');
+  let sizingFrame = 0;
+  function fitPreviews() {
+    sizingFrame = 0;
+    if (!section || !desktop.matches) {
+      section?.style.removeProperty('--graphic-preview-height');
+      return;
+    }
+    const firstGroup = groups.find(group => !group.hidden);
+    if (!firstGroup || firstGroup.dataset.group === 'web') return;
+    const cards = [...firstGroup.querySelectorAll('.graphic-card')].slice(0, 3);
+    if (!cards.length) return;
+    const firstFrame = cards[0].querySelector('.artwork-frame');
+    if (!firstFrame || firstFrame.getBoundingClientRect().width === 0) return;
+    const chrome = Math.max(...cards.map(card => {
+      const frame = card.querySelector('.artwork-frame');
+      return card.getBoundingClientRect().height - frame.getBoundingClientRect().height;
+    }));
+    const toolbar = section.querySelector('.gallery-toolbar');
+    const header = document.querySelector('header');
+    const headerHeight = header?.getBoundingClientRect().height || 120;
+    const sectionPadding = parseFloat(getComputedStyle(section).paddingTop) || 0;
+    const toolbarHeight = toolbar ? toolbar.getBoundingClientRect().height + (parseFloat(getComputedStyle(toolbar).marginBottom) || 0) : 0;
+    const fallback = document.documentElement.classList.contains('fullpage-fallback');
+    const layoutTop = fallback ? headerHeight + 24 + sectionPadding : Math.max(headerHeight + 30, sectionPadding);
+    const scroller = section.querySelector('.fp-overflow');
+    const relativeTop = firstFrame.getBoundingClientRect().top - section.getBoundingClientRect().top + (scroller?.scrollTop || 0);
+    const imageTop = Math.max(layoutTop + toolbarHeight, relativeTop + (fallback ? headerHeight + 24 : 0));
+    const viewportHeight = document.documentElement.clientHeight;
+    const height = Math.max(100, Math.floor(viewportHeight - imageTop - chrome - 16));
+    section.style.setProperty('--graphic-preview-height', height + 'px');
+  }
+  function scheduleSizing() {
+    if (!sizingFrame) sizingFrame = requestAnimationFrame(fitPreviews);
+  }
+  if (section) {
+    addEventListener('resize', scheduleSizing, {passive:true});
+    addEventListener('load', scheduleSizing, {once:true});
+    addEventListener('hashchange', scheduleSizing);
+    desktop.addEventListener('change', scheduleSizing);
+    document.fonts?.ready.then(scheduleSizing);
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(scheduleSizing);
+      const measured = [section.querySelector('.gallery-toolbar'), document.querySelector('header'),
+        ...section.querySelectorAll('.graphic-card .project-info, .image-action')];
+      measured.filter(Boolean).forEach(el => observer.observe(el));
+    }
+    scheduleSizing();
+  }
   function filter(key) {
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === key)));
     groups.forEach(group => group.hidden = key !== 'all' && group.dataset.group !== key);
     const visible = groups.filter(group => !group.hidden).reduce((n,group) => n + group.querySelectorAll('.graphic-card').length,0);
     if (count) count.textContent = '총 ' + visible + '개 작업물';
+    scheduleSizing();
     // Keep the category controls visible when a shorter collection is selected.
     const toolbar = gallery?.previousElementSibling;
     if (toolbar && gallery.getBoundingClientRect().top < (document.querySelector('header')?.offsetHeight || 0)) toolbar.scrollIntoView({block:'start'});
