@@ -7,7 +7,7 @@
   // Measure the actual toolbar, action strip and longest caption, not a fixed
   // guessed height. The next row begins below the viewport while scrolling stays unchanged.
   const section = gallery?.closest('.graphic-section');
-  const desktop = matchMedia('(min-width: 1001px)');
+  const desktop = matchMedia('(min-width: 621px)');
   let sizingFrame = 0;
   function fitPreviews() {
     sizingFrame = 0;
@@ -17,7 +17,9 @@
     }
     const firstGroup = groups.find(group => !group.hidden);
     if (!firstGroup || firstGroup.dataset.group === 'web') return;
-    const cards = [...firstGroup.querySelectorAll('.graphic-card')].slice(0, 3);
+    const grid = firstGroup.querySelector('.gallery-grid');
+    const columns = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 3;
+    const cards = [...firstGroup.querySelectorAll('.graphic-card')].slice(0, Math.max(1, columns));
     if (!cards.length) return;
     const firstFrame = cards[0].querySelector('.artwork-frame');
     if (!firstFrame || firstFrame.getBoundingClientRect().width === 0) return;
@@ -36,7 +38,7 @@
     const relativeTop = firstFrame.getBoundingClientRect().top - section.getBoundingClientRect().top + (scroller?.scrollTop || 0);
     const imageTop = Math.max(layoutTop + toolbarHeight, relativeTop + (fallback ? headerHeight + 24 : 0));
     const viewportHeight = document.documentElement.clientHeight;
-    const height = Math.max(100, Math.floor(viewportHeight - imageTop - chrome - 16));
+    const height = Math.max(100, Math.floor(viewportHeight - imageTop - chrome - 40));
     section.style.setProperty('--graphic-preview-height', height + 'px');
   }
   function scheduleSizing() {
