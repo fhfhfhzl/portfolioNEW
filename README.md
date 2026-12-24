@@ -2,7 +2,7 @@
 
 정적 디자인 포트폴리오입니다. GitHub Pages의 루트인 `index.html`에서 `home.html`로 연결됩니다.
 
-- `home.html`: HOME, ABOUT, WEB, GRAPHIC (17개 작업물)
+- `home.html`: HOME, ABOUT, WEB, GRAPHIC (18개 작업물)
 - `video.html`: 영상 편집 작업물
 - `graphic.html`: 기존 URL 호환용으로 메인 그래픽 섹션에 연결
 - `FNC/`: 기존 프로젝트 사본 (별도 FNCRE 저장소는 수정하지 않음)
