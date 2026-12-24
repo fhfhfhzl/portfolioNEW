@@ -75,6 +75,7 @@
     if (toolbar && gallery.getBoundingClientRect().top < (document.querySelector('header')?.offsetHeight || 0)) toolbar.scrollIntoView({block:'start'});
   }
   buttons.forEach(button => button.addEventListener('click',() => filter(button.dataset.filter)));
+  if (new URLSearchParams(location.search).get('graphic') === 'card-news') filter('card-news');
   const viewer = document.querySelector('.project-viewer');
   if (!viewer) return;
   const image = viewer.querySelector('#viewer-image');
@@ -85,6 +86,10 @@
   const error = document.createElement('p');
   error.className = 'viewer-error'; error.textContent = '이미지 파일을 불러올 수 없습니다. 원본 이미지 경로를 확인해 주세요.'; error.hidden = true;
   scroll.append(error);
+  const series = document.createElement('div');
+  series.className = 'viewer-series';
+  series.hidden = true;
+  scroll.append(series);
   let opener = null, items = [], index = 0, oldOverflow = '';
   function display(i) {
     index = i;
@@ -92,9 +97,37 @@
     if (!item) return;
     title.textContent = item.dataset.title;
     image.alt = item.dataset.title + ' 원본 작업물';
-    image.hidden = false; error.hidden = true;
-    image.className = 'viewer-fit';
-    image.src = item.dataset.full;
+    error.hidden = true;
+    series.replaceChildren();
+    const pages = (item.dataset.images || '').split('|').filter(Boolean);
+    if (pages.length) {
+      image.hidden = true;
+      image.removeAttribute('src');
+      series.hidden = false;
+      pages.forEach((src, idx) => {
+        const figure = document.createElement('figure');
+        const link = document.createElement('a');
+        link.href = src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', item.dataset.title + ' ' + (idx + 1) + '장 원본 새 창에서 보기');
+        const page = document.createElement('img');
+        page.src = src;
+        page.width = 1080;
+        page.height = 1080;
+        page.alt = item.dataset.title + ' ' + (idx + 1) + '장';
+        const caption = document.createElement('figcaption');
+        caption.textContent = (idx + 1) + ' / ' + pages.length;
+        link.append(page);
+        figure.append(link, caption);
+        series.append(figure);
+      });
+    } else {
+      series.hidden = true;
+      image.hidden = false;
+      image.className = 'viewer-fit';
+      image.src = item.dataset.full;
+    }
     scroll.scrollTop = 0;
     prev.disabled = i === 0; next.disabled = i === items.length-1;
   }
@@ -118,7 +151,7 @@
   image.addEventListener('load', () => {
     image.className = image.naturalHeight > image.naturalWidth * 1.5 ? 'viewer-long' : 'viewer-fit';
   });
-  image.addEventListener('error', () => { if (viewer.open) { image.hidden = true; error.hidden = false; }});
+  image.addEventListener('error', () => { if (viewer.open && series.hidden) { image.hidden = true; error.hidden = false; }});
   prev.addEventListener('click', () => { if (index > 0) display(index-1); });
   next.addEventListener('click', () => { if (index < items.length-1) display(index+1); });
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
@@ -131,6 +164,6 @@
     document.body.style.overflow = oldOverflow;
     window.fullpage_api?.setAllowScrolling(true);
     window.fullpage_api?.setKeyboardScrolling(true);
-    image.removeAttribute('src'); opener?.focus(); opener = null;
+    image.removeAttribute('src'); series.replaceChildren(); series.hidden = true; opener?.focus(); opener = null;
   });
 })();
