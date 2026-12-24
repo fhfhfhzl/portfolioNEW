@@ -929,3 +929,16 @@ button:not(:disabled):is(:hover, :focus-visible),
 @media (prefers-reduced-motion: reduce) {
     button, .btn, .project-jump, .step-btn, .figma-link, .back-top { transition: none; }
 }
+
+/* Keep the added CARD NEWS navigation visible on narrow screens. */
+header nav ul li a { white-space: nowrap; }
+@media (min-width: 769px) {
+    .section1 .main-menu { gap: clamp(10px, 1.5vw, 24px); }
+    .section1 .main-menu .btn { padding-inline: clamp(10px, 1.4vw, 25px); }
+}
+@media (max-width: 768px) {
+    header nav ul { flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+    .section1 .main-menu { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .section1 .main-menu .btn { text-align:center; min-width:0; padding:12px 8px; }
+    .section1 .main-menu .btn:last-child { grid-column: 1 / -1; }
+}
