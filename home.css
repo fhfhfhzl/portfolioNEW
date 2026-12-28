@@ -1018,8 +1018,8 @@ button:not(:disabled):is(:hover, :focus-visible),
     }
 }
 
-/* About: clean headings without divider rules. */
-.section2 h3 {
+/* About: hide the skills heading divider only. */
+.section2 .skills h3 {
     border-bottom: 0;
     padding-bottom: 0;
 }
