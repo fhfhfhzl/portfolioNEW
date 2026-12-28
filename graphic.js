@@ -113,8 +113,9 @@
         link.setAttribute('aria-label', item.dataset.title + ' ' + (idx + 1) + '장 원본 새 창에서 보기');
         const page = document.createElement('img');
         page.src = src;
-        page.width = 1080;
-        page.height = 1080;
+        page.width = Number(item.dataset.pageWidth) || 1080;
+        page.height = Number(item.dataset.pageHeight) || 1080;
+        page.style.aspectRatio = `${page.width} / ${page.height}`;
         page.alt = item.dataset.title + ' ' + (idx + 1) + '장';
         const caption = document.createElement('figcaption');
         caption.textContent = (idx + 1) + ' / ' + pages.length;
