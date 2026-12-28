@@ -930,3 +930,55 @@ button:not(:disabled):is(:hover, :focus-visible),
     button, .btn, .project-jump, .step-btn, .figma-link, .back-top { transition: none; }
 }
 
+
+/* ABOUT: full-width, scan-friendly installed skills row. */
+.section2 .about-content {
+    row-gap: clamp(16px, 2.2vh, 24px);
+    grid-template-areas:
+        "visual info career"
+        "skills skills skills";
+}
+.section2 .about-content > .about-visual { grid-area: visual; }
+.section2 .about-content > .about-info { grid-area: info; }
+.section2 .about-content > .career { grid-area: career; }
+.section2 .about-content > .skills {
+    grid-area: skills;
+    margin-top: 0;
+}
+.section2 .about-content > .skills ul {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 16px 12px;
+    max-width: none;
+}
+.section2 .about-content > .skills li {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+.section2 .about-content > .skills li p {
+    font-size: 14px;
+    line-height: 20px;
+    color: #fff;
+}
+@media (max-width: 1000px) {
+    .section2 .about-content {
+        grid-template-areas:
+            "visual info"
+            "skills skills"
+            "career career";
+    }
+    .section2 .about-content > .skills ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 768px) {
+    .section2 .about-content {
+        grid-template-areas: "visual" "info" "skills" "career";
+    }
+}
+@media (max-width: 520px) {
+    .section2 .about-content > .skills ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
