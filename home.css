@@ -1017,3 +1017,12 @@ button:not(:disabled):is(:hover, :focus-visible),
         height: 36px;
     }
 }
+
+/* About: clean headings without divider rules. */
+.section2 h3 {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+.section2 .section-footer {
+    border-top: 0;
+}
