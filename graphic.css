@@ -435,7 +435,7 @@ html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
 .graphic-section .graphic-tool-icon { display:block; flex:0 0 32px; width:32px; height:32px; object-fit:contain; margin:4px 0 0; }
 @media(max-width:620px) { .graphic-section .graphic-tool-icon { flex-basis:30px; width:30px; height:30px; } }
 
-/* Detail-page projects: one horizontal slide at a time, with explicit controls. */
+/* Detail and poster projects share responsive horizontal carousel controls. */
 .graphic-section .detail-slider-controls {
     display: flex;
     align-items: center;
@@ -461,6 +461,7 @@ html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
     color: #ccc;
 }
 .graphic-section [data-group="detail"] .graphic-card[hidden],
+.graphic-section [data-group="poster"] .graphic-card[hidden],
 .graphic-section .detail-slider-controls[hidden] {
     display: none !important;
 }

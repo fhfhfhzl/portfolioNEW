@@ -64,33 +64,36 @@
     }
     scheduleSizing();
   }
-  // Keep all four detail works in the same carousel rather than a hidden second row.
-  const detailGroup = groups.find(group => group.dataset.group === 'detail');
-  const detailCards = detailGroup ? [...detailGroup.querySelectorAll('.graphic-card')] : [];
-  const detailControls = detailGroup?.querySelector('.detail-slider-controls');
-  const detailPrev = detailControls?.querySelector('[data-detail-prev]');
-  const detailNext = detailControls?.querySelector('[data-detail-next]');
-  const detailStatus = detailControls?.querySelector('.detail-slider-status');
-  const detailWide = matchMedia('(min-width: 1001px)');
-  let detailStart = 0;
-  function renderDetail() {
-    if (!detailControls || !detailPrev || !detailNext || !detailStatus || !detailCards.length) return;
-    const perView = detailWide.matches ? 3 : desktop.matches ? 2 : 1;
-    const last = Math.max(0, detailCards.length - perView);
-    detailStart = Math.max(0, Math.min(last, detailStart));
-    const end = Math.min(detailStart + perView, detailCards.length);
-    detailCards.forEach((card, index) => card.hidden = index < detailStart || index >= end);
-    detailPrev.disabled = detailStart === 0;
-    detailNext.disabled = detailStart === last;
-    detailStatus.textContent = (detailStart + 1) + '–' + end + ' / ' + detailCards.length;
-    detailControls.hidden = detailCards.length <= perView;
-    scheduleSizing();
+  // Detail and poster collections use independent, responsive one-row carousels.
+  const carouselWide = matchMedia('(min-width: 1001px)');
+  function initCarousel(group) {
+    if (!group) return;
+    const cards = [...group.querySelectorAll('.graphic-card')];
+    const controls = group.querySelector('.detail-slider-controls');
+    const prev = controls?.querySelector('[data-detail-prev]');
+    const next = controls?.querySelector('[data-detail-next]');
+    const status = controls?.querySelector('.detail-slider-status');
+    if (!controls || !prev || !next || !status || !cards.length) return;
+    let start = 0;
+    function render() {
+      const perView = carouselWide.matches ? 3 : desktop.matches ? 2 : 1;
+      const last = Math.max(0, cards.length - perView);
+      start = Math.max(0, Math.min(last, start));
+      const end = Math.min(start + perView, cards.length);
+      cards.forEach((card, index) => card.hidden = index < start || index >= end);
+      prev.disabled = start === 0;
+      next.disabled = start === last;
+      status.textContent = (start + 1) + '–' + end + ' / ' + cards.length;
+      controls.hidden = cards.length <= perView;
+      scheduleSizing();
+    }
+    prev.addEventListener('click', () => { start--; render(); });
+    next.addEventListener('click', () => { start++; render(); });
+    carouselWide.addEventListener('change', render);
+    desktop.addEventListener('change', render);
+    render();
   }
-  detailPrev?.addEventListener('click', () => { detailStart--; renderDetail(); });
-  detailNext?.addEventListener('click', () => { detailStart++; renderDetail(); });
-  detailWide.addEventListener('change', renderDetail);
-  desktop.addEventListener('change', renderDetail);
-  renderDetail();
+  ['detail', 'poster'].forEach(key => initCarousel(groups.find(group => group.dataset.group === key)));
   function filter(key) {
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === key)));
     groups.forEach(group => group.hidden = key !== 'all' && group.dataset.group !== key);
