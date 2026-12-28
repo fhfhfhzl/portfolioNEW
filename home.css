@@ -931,20 +931,21 @@ button:not(:disabled):is(:hover, :focus-visible),
 }
 
 
-/* ABOUT: skills are immediately visible at the top of the content grid. */
+/* ABOUT: original three-column body with a full-width skills row underneath. */
 .section2 .about-content {
     row-gap: clamp(16px, 2.2vh, 24px);
     grid-template-areas:
-        "skills skills"
-        "visual info";
-    grid-template-columns: minmax(0, min(27%, 41vh)) minmax(0, 1fr);
+        "visual info career"
+        "skills skills skills";
+    grid-template-columns: minmax(0, min(27%, 41vh)) minmax(0, 1fr) minmax(0, 1.25fr);
 }
 .section2 .about-content > .about-visual { grid-area: visual; }
 .section2 .about-content > .about-info { grid-area: info; }
-.section2 .about-info > .career {
-    margin-top: 20px;
+.section2 .about-content > .career {
+    grid-area: career;
+    align-self: start;
 }
-.section2 .about-info > .career > ul {
+.section2 .about-content > .career > ul {
     display: block;
 }
 .section2 .about-content > .skills {
@@ -970,8 +971,9 @@ button:not(:disabled):is(:hover, :focus-visible),
 @media (max-width: 1000px) {
     .section2 .about-content {
         grid-template-areas:
-            "skills skills"
-            "visual info";
+            "visual info"
+            "career career"
+            "skills skills";
         grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
     }
     .section2 .about-content > .skills ul {
@@ -980,7 +982,7 @@ button:not(:disabled):is(:hover, :focus-visible),
 }
 @media (max-width: 768px) {
     .section2 .about-content {
-        grid-template-areas: "skills" "visual" "info";
+        grid-template-areas: "visual" "info" "career" "skills";
         grid-template-columns: minmax(0, 1fr);
     }
     .section2 .about-content > .skills ul {
