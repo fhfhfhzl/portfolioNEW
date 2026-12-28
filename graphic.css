@@ -434,3 +434,39 @@ html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
 .graphic-section .graphic-card-title h2 { min-width:0; }
 .graphic-section .graphic-tool-icon { display:block; flex:0 0 32px; width:32px; height:32px; object-fit:contain; margin:4px 0 0; }
 @media(max-width:620px) { .graphic-section .graphic-tool-icon { flex-basis:30px; width:30px; height:30px; } }
+
+/* Detail-page projects: one horizontal slide at a time, with explicit controls. */
+.graphic-section .detail-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+.graphic-section .detail-slider-controls button {
+    border: 1px solid #666;
+    color: #fff;
+    padding: 7px 14px;
+    min-height: 40px;
+    font: 14px var(--sans);
+}
+.graphic-section .detail-slider-controls button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+.graphic-section .detail-slider-status {
+    min-width: 78px;
+    font: 14px var(--mono);
+    text-align: center;
+    color: #ccc;
+}
+.graphic-section [data-group="detail"] .graphic-card[hidden],
+.graphic-section .detail-slider-controls[hidden] {
+    display: none !important;
+}
+@media (max-width: 620px) {
+    .graphic-section .detail-slider-controls {
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+}
