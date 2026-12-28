@@ -428,3 +428,9 @@ html.fullpage-fallback #fullpage > .section.graphic-section:not(.section1) {
 
 /* Portrait card-news covers preserve their original 4:5 aspect ratio. */
 .graphic-section .portrait-card-news .artwork-frame { aspect-ratio: 4 / 5; }
+
+/* Keep the software badge beside each graphic project title, not on the artwork. */
+.graphic-section .graphic-card-title { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.graphic-section .graphic-card-title h2 { min-width:0; }
+.graphic-section .graphic-tool-icon { display:block; flex:0 0 32px; width:32px; height:32px; object-fit:contain; margin:4px 0 0; }
+@media(max-width:620px) { .graphic-section .graphic-tool-icon { flex-basis:30px; width:30px; height:30px; } }
